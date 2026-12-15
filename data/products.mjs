@@ -16,7 +16,7 @@ export const PARTNERS = {
 };
 
 export const PRODUCTS = [
-  // Based on the owner's own reviews. Exact variants to be confirmed from product photos.
+  // Based on the owner's own reviews. ELIXIR and MAJOLICA variants confirmed by the owner.
   {
     id: 'orbis-1',
     brand: 'ORBIS',
@@ -33,7 +33,7 @@ export const PRODUCTS = [
   {
     id: 'elixir-1',
     brand: 'ELIXIR',
-    name: "Lift Moist Lotion (rich “mask-level” moisture type)",
+    name: "Lift Moist Lotion — Very Moist (とてもしっとり)",
     category: 'hydrating-lotion',
     priceBand: '',
     concerns: ['dryness'],
@@ -59,7 +59,7 @@ export const PRODUCTS = [
   {
     id: 'majolica-1',
     brand: 'MAJOLICA MAJORCA',
-    name: "Lash Expander mascara",
+    name: "Lash Expander Dolly Curl mascara (brown)",
     category: 'long-wear-eye',
     priceBand: '',
     concerns: ['makeup-longevity'],

@@ -4,7 +4,7 @@ slug: zodiac-sign-skincare-habits
 description: A playful look at how each zodiac sign tends to approach self-care — fast or slow, minimal or luxurious — plus one J-beauty ritual for each.
 date: 2026-12-13
 type: article
-signs: [all]
+signs: [all, cancer]
 draft: true
 ---
 
@@ -48,8 +48,10 @@ Want a result that also considers your main concern and budget? The [free zodiac
 
 ## My own sign
 
-[TODO: Your sun sign (星座) — I'll write this paragraph once I know it.]
+I'm a **Cancer** ♋︎ — the sign ruled by the Moon (which might explain why this site is named after it).
 
-Honestly, my own skincare style is a mix: I'm loyal to a few favorites for years (my mascara has been the same for 20 years!), but I also love trying samples and new drugstore finds. Maybe that's the fun of astrology — it's a mirror, not a rulebook.
+Does the description fit? Partly, yes. I'm loyal: my mascara has been the same for twenty years, and my cleansing oil for even longer. My favorite part of the day is my evening routine at home, when everything slows down. That feels very Cancer.
+
+But I also love trying samples and new drugstore finds, which sounds more like a curious Gemini. Maybe that's the fun of astrology — it's a mirror, not a rulebook.
 
 *This is for entertainment and self-reflection, not medical advice.*
