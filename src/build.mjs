@@ -14,7 +14,10 @@ import { esc, productCard, categoryBlock, resultFor, moonSVG } from '../public/j
 import { findIssues, hasTodo } from '../scripts/compliance.mjs';
 
 const OUT = 'dist';
-const PREVIEW = process.argv.includes('--preview');
+// Drafts are shown with --preview, and on any Cloudflare branch other than main
+// (e.g. https://preview.tsuki-ritual.pages.dev — for checking drafts on a phone).
+const BRANCH = process.env.CF_PAGES_BRANCH || '';
+const PREVIEW = process.argv.includes('--preview') || (BRANCH !== '' && BRANCH !== 'main');
 const URL_BASE = site.url.replace(/\/$/, '');
 const CTX = { categories: CATEGORIES, partners: PARTNERS, products: PRODUCTS, concerns: CONCERNS };
 
@@ -130,7 +133,7 @@ function layout({ title, description, pathname, body, scripts = [], ogType = 'we
 <title>${esc(full)}</title>
 <meta name="description" content="${esc(description)}">
 <link rel="canonical" href="${canonical}">
-${noindex ? '<meta name="robots" content="noindex">' : ''}
+${noindex || PREVIEW ? '<meta name="robots" content="noindex, nofollow">' : ''}
 <meta property="og:site_name" content="${esc(site.title)}">
 <meta property="og:title" content="${esc(title || site.title)}">
 <meta property="og:description" content="${esc(description)}">
@@ -486,7 +489,7 @@ write('sitemap.xml', `<?xml version="1.0" encoding="UTF-8"?>
 ${sitemap.map((p) => `  <url><loc>${URL_BASE}${p}</loc><lastmod>${today}</lastmod></url>`).join('\n')}
 </urlset>
 `);
-write('robots.txt', `User-agent: *\nAllow: /\nDisallow: /result/\n\nSitemap: ${URL_BASE}/sitemap.xml\n`);
+write('robots.txt', PREVIEW ? 'User-agent: *\nDisallow: /\n' : `User-agent: *\nAllow: /\nDisallow: /result/\n\nSitemap: ${URL_BASE}/sitemap.xml\n`);
 
 // ---------------------------------------------------------------- report
 console.log(`Built ${sitemap.length} indexed pages, ${posts.length} posts, ${Object.keys(months).length} months of daily data → ${OUT}/${PREVIEW ? ' (preview: drafts included)' : ''}`);
