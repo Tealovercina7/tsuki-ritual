@@ -1,0 +1,60 @@
+# Writes draft posts and opens a pull request for you to review.
+#   Weekly moon ritual  : every Thursday (for next week)
+#   Monthly sign picks  : on the 20th (for next month)
+# Merge the pull request = publish. Close it = throw the draft away.
+
+name: Draft posts
+
+on:
+  schedule:
+    - cron: '0 0 * * 4'   # Thursdays 00:00 UTC (09:00 in Japan)
+    - cron: '0 1 20 * *'  # 20th of each month 01:00 UTC
+  workflow_dispatch:
+    inputs:
+      kind:
+        description: 'weekly or monthly'
+        required: true
+        default: weekly
+        type: choice
+        options: [weekly, monthly]
+
+permissions:
+  contents: write
+  pull-requests: write
+
+jobs:
+  draft:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+
+      - name: Decide which draft
+        id: kind
+        run: |
+          if [ "${{ github.event_name }}" = "workflow_dispatch" ]; then echo "kind=${{ inputs.kind }}" >> "$GITHUB_OUTPUT";
+          elif [ "${{ github.event.schedule }}" = "0 1 20 * *" ]; then echo "kind=monthly" >> "$GITHUB_OUTPUT";
+          else echo "kind=weekly" >> "$GITHUB_OUTPUT"; fi
+
+      - name: Write the draft
+        id: gen
+        run: npm run draft:${{ steps.kind.outputs.kind }}
+        env:
+          ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+
+      - name: Make sure the site still builds
+        run: npm run build
+
+      - name: Open a pull request
+        uses: peter-evans/create-pull-request@v7
+        with:
+          branch: draft/${{ steps.gen.outputs.slug }}
+          commit-message: 'Draft: ${{ steps.gen.outputs.title }}'
+          title: '📝 ${{ steps.gen.outputs.title }}'
+          body-path: .pr-body.md
+          add-paths: posts/*.md
+          delete-branch: true

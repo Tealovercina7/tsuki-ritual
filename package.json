@@ -1,0 +1,22 @@
+{
+  "name": "jbeauty-horoscope",
+  "version": "1.0.0",
+  "description": "Horoscope x J-beauty affiliate blog & quiz (static site)",
+  "scripts": {
+    "build": "node src/build.mjs",
+    "preview": "node src/build.mjs --preview && node scripts/serve.mjs",
+    "serve": "node scripts/serve.mjs",
+    "draft:weekly": "node scripts/draft-weekly.mjs",
+    "draft:monthly": "node scripts/draft-monthly.mjs",
+    "check-links": "node scripts/check-links.mjs",
+    "check": "node scripts/compliance.mjs"
+  },
+  "type": "module",
+  "dependencies": {
+    "@anthropic-ai/sdk": "^1.21.0",
+    "astronomy-engine": "^2.1.19",
+    "gray-matter": "^4.0.3",
+    "marked": "^18.4.2"
+  },
+  "private": true
+}
