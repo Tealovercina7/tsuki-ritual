@@ -115,6 +115,7 @@ const NAV = [
   ['/zodiac/', 'Signs'],
   ['/blog/', 'Journal'],
   ['/picks/', 'Picks'],
+  ['/about/', 'About'],
 ];
 
 function layout({ title, description, pathname, body, scripts = [], ogType = 'website', noindex = false, jsonData = '' }) {
@@ -193,7 +194,7 @@ write(
   <div class="hero-text">
     <p class="eyebrow">Horoscope × J-beauty</p>
     <h1>Find your J-beauty ritual by zodiac sign</h1>
-    <p class="lead">Simple, gentle Japanese self-care — no 10-step routine required. Shared by a 40-year-old woman living in Japan, from the products she actually uses.</p>
+    <p class="lead">Simple, gentle Japanese self-care — no 10-step routine required.<br>I share the Japanese products I actually use, from my home in Japan.</p>
     <a class="btn btn-big" href="/quiz/">Start the free quiz <span aria-hidden="true">→</span></a>
     <p class="small">Takes about 1 minute · Your birth date stays on your device</p>
   </div>
@@ -426,18 +427,18 @@ ${Object.keys(CATEGORIES).map((c) => categoryBlock(c, { ...CTX, placement: 'pick
 const page = (pathname, title, description, html) =>
   write(`${pathname.slice(1)}index.html`, layout({ title, description, pathname, body: `<article class="narrow prose page">${html.replace(/\[TODO:?([^\]]*)\]/g, '<mark class="todo">TODO:$1</mark>')}</article>` }));
 
-page('/about/', 'About', `About ${site.title} and the woman behind it.`, `
+page('/about/', 'About', `About ${site.title} — simple Japanese self-care from my home in Japan.`, `
 <h1>About ${esc(site.title)}</h1>
-<p>Hi, I’m ${esc(site.author.name)} — a 40-year-old woman living in Japan. ${esc(site.author.bio.replace(/^A 40-year-old woman living in Japan who /, 'I '))}</p>
-<p>Japanese drugstores are full of wonderful, affordable skincare, and I wanted a calm place to share what I actually use — without the 10-step pressure.</p>
-<h2>What you’ll find here</h2>
+<p>Hi, I’m ${esc(site.author.name)} — a 40-year-old woman living in Japan. ${esc(site.author.bio)}</p>
+<p>I’ve been a Japanese drugstore lover since my student days. My skin went from oily and breakout-prone in my twenties to dry in my late thirties, so I’ve had to relearn my routine more than once. Some favorites have stayed with me for twenty years (hello, my brown mascara); others I happily let go of. My favorite step? Cleansing at night — it’s when the day finally ends.</p>
+<h2>What I believe in</h2>
 <ul>
-<li><strong>Mostly things I’ve used.</strong> Products I have personally tried are marked <span class="badge tried">✓ Tried it</span>. Anything I haven’t tried is clearly marked “Not tried yet”.</li>
-<li><strong>Astrology for fun.</strong> Zodiac signs here are a playful lens for self-reflection and self-care preferences. They don’t decide your skin type or health.</li>
+<li><strong>Simple over complicated.</strong> I prefer a few gentle habits I can keep every day to a 10-step routine I’ll give up on next week.</li>
+<li><strong>Honest labels.</strong> Products I have actually used are marked <span class="badge tried">✓ Tried it</span>. Anything I haven’t tried is clearly marked <span class="badge untried">Not tried yet</span>.</li>
+<li><strong>Astrology for fun.</strong> I love the zodiac as a playful mirror for self-care preferences. It doesn’t decide your skin type or your health.</li>
 <li><strong>Not medical advice.</strong> I’m not a dermatologist. If you have a skin concern, please see a professional.</li>
-<li><strong>Affiliate links.</strong> Some links earn me a small commission. <a href="/disclosure/">Details here</a>.</li>
-</ul>
-<p>I’ve been a Japanese drugstore lover since my student days. My skin went from oily and breakout-prone in my twenties to dry in my late thirties, so I’ve had to relearn my routine more than once. Some favorites have stayed with me for twenty years (hello, my brown mascara); others I happily let go of. My favorite step? Cleansing at night — it’s when the day finally ends.</p>`);
+<li><strong>Clear about affiliate links.</strong> Some links on this site earn me a small commission. I always say so — <a href="/disclosure/">details here</a>.</li>
+</ul>`);
 
 page('/privacy/', 'Privacy Policy', `How ${site.title} handles your data.`, `
 <h1>Privacy policy</h1>
@@ -447,8 +448,7 @@ page('/privacy/', 'Privacy Policy', `How ${site.title} handles your data.`, `
 <p>This site may use privacy-friendly analytics to count page views, quiz completions and link clicks, so I can see what is useful. These numbers are anonymous and are not used to identify you.</p>
 <h2>Affiliate links</h2>
 <p>When you click a shop link, the shop and the affiliate network may use cookies to record that the visit came from this site. Please see their privacy policies for details.</p>
-<h2>Contact</h2>
-<p>[TODO: contact method, e.g. a contact form or email address]</p>`);
+`);
 
 page('/disclosure/', 'Affiliate Disclosure', `Affiliate disclosure for ${site.title}.`, `
 <h1>Affiliate disclosure</h1>

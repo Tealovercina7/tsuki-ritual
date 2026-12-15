@@ -1,7 +1,7 @@
 ---
 title: A Simple Japanese Skincare Routine for Women Over 40
 slug: simple-japanese-skincare-routine-over-40
-description: A calm, realistic Japanese-style routine for women over 40 — five steps or fewer, from someone in her 40s living in Japan.
+description: A calm, realistic Japanese-style routine for women over 40 — five steps or fewer, from my everyday life in Japan.
 date: 2026-12-14
 type: article
 signs: [all]

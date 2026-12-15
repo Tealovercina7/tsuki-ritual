@@ -12,7 +12,7 @@ export default {
   lang: 'en',
   author: {
     name: 'Tsuki', // pen name shown on the site
-    bio: 'A 40-year-old woman living in Japan who shares the Japanese skincare and makeup she actually uses.',
+    bio: 'I share the Japanese skincare and makeup I actually use.',
   },
   // Default social share image (put a 1200x630 PNG/JPG in public/ and set the path, e.g. '/og.png')
   ogImage: '',

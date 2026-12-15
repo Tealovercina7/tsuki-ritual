@@ -115,7 +115,7 @@ export const PRODUCTS = [
 
 // One "astrology service" slot on the result page (e.g. a birth-chart reading affiliate).
 export const ASTROLOGY_SERVICE = {
-  name: 'TODO: astrology service name',
+  name: '', // e.g. a birth-chart reading service (set when you join one)
   text: 'Curious about your Moon and Rising signs too? A full birth-chart reading goes deeper than your Sun sign.',
   url: '',
   partner: 'astro',

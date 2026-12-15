@@ -199,3 +199,10 @@ mark.todo { background: #ffe9a8; color: #6b5300; padding: 0 .3em; border-radius:
 .note { background: var(--lavender); border-radius: 14px; padding: 1em 1.2em; margin: 1.3em 0; }
 .note p:last-child { margin: 0; }
 .page h1 { margin-top: 1.5rem; }
+
+/* Small phones: keep all six menu items on one tidy row */
+@media (max-width: 520px) {
+  .site-head nav { width: 100%; }
+  .site-head nav ul { justify-content: space-between; gap: 0; }
+  .site-head nav a { padding: .3rem .45rem; font-size: .9rem; }
+}
