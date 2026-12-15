@@ -11,7 +11,7 @@
 // Shops / affiliate programs. Check each program's terms, payout method,
 // minimum payout and whether public blog links are allowed before applying.
 export const PARTNERS = {
-  kokoro: { name: 'Kokoro Japan', status: 'not applied' },
+  kokoro: { name: 'Kokoro Japan', status: 'not applied' }, // 20%, 60-day tracking, no minimum, paid 5th monthly (bank or PayPal). Text links only.
   smikie: { name: 'SmikieJapan', status: 'not applied' },
 };
 
