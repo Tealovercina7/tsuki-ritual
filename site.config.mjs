@@ -8,7 +8,7 @@ export default {
   title: 'Tsuki Ritual',
   tagline: 'Gentle J-beauty rituals, guided by the moon and your zodiac sign.',
   // Replace with the real URL after publishing on Cloudflare Pages
-  url: 'https://jbeauty-horoscope.pages.dev',
+  url: 'https://tsuki-ritual.pages.dev',
   lang: 'en',
   author: {
     name: 'Tsuki', // pen name shown on the site
