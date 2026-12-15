@@ -10,7 +10,7 @@ draft: true
 
 If you only add one Japanese product to your routine, a cleansing oil is a lovely place to start. In Japan, you will find a whole wall of them in any drugstore — and for good reason: they make taking off sunscreen and makeup feel quick and almost relaxing.
 
-[TODO: 1–2 sentences about when you started using cleansing oil, in your own words.]
+I've been using Japanese cleansing oil since my twenties, and one bottle in particular has been in my bathroom on and off for more than fifteen years. I've tried plenty of other cleansers from samples and trial kits — and I always come back.
 
 ## Why Japanese women love cleansing oil
 
@@ -43,9 +43,20 @@ If your skin feels uncomfortable with any product, stop using it and talk to a d
 
 ## My picks
 
-[TODO: Only list cleansing oils you have actually used. Add each one to data/products.mjs first, then put {{product:your-id}} on its own line here.]
+I'm only listing cleansing oils I have really used. Right now that's one — the one I keep repurchasing.
 
-{{category:cleansing-oil}}
+{{product:orbis-1}}
+
+**ORBIS The Cleansing Oil** is from ORBIS, a Japanese brand I've loved since I was a university student. What I like:
+
+- It takes off makeup and sunscreen without a lot of rubbing.
+- After rinsing, my skin feels properly clean — and the next morning it somehow looks brighter.
+- When I tried other cleansers from samples, I could see the difference around my nose. That's when I went back and bought the full bottle again.
+- For the price and the quality, it still impresses me.
+
+This is just my experience — skin is personal, so start slowly with anything new.
+
+When I try another cleansing oil and like it, I'll add it here.
 
 ## Which zodiac signs might enjoy this ritual?
 

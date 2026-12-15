@@ -437,7 +437,7 @@ page('/about/', 'About', `About ${site.title} and the woman behind it.`, `
 <li><strong>Not medical advice.</strong> I’m not a dermatologist. If you have a skin concern, please see a professional.</li>
 <li><strong>Affiliate links.</strong> Some links earn me a small commission. <a href="/disclosure/">Details here</a>.</li>
 </ul>
-<p>[TODO: a few sentences in your own words — why you love J-beauty, your skin, your favorite step.]</p>`);
+<p>I’ve been a Japanese drugstore lover since my student days. My skin went from oily and breakout-prone in my twenties to dry in my late thirties, so I’ve had to relearn my routine more than once. Some favorites have stayed with me for twenty years (hello, my brown mascara); others I happily let go of. My favorite step? Cleansing at night — it’s when the day finally ends.</p>`);
 
 page('/privacy/', 'Privacy Policy', `How ${site.title} handles your data.`, `
 <h1>Privacy policy</h1>

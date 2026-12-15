@@ -48,6 +48,8 @@ Want a result that also considers your main concern and budget? The [free zodiac
 
 ## My own sign
 
-[TODO: Your sun sign, and whether the description fits how you actually do skincare — a light, honest paragraph.]
+[TODO: Your sun sign (星座) — I'll write this paragraph once I know it.]
+
+Honestly, my own skincare style is a mix: I'm loyal to a few favorites for years (my mascara has been the same for 20 years!), but I also love trying samples and new drugstore finds. Maybe that's the fun of astrology — it's a mirror, not a rulebook.
 
 *This is for entertainment and self-reflection, not medical advice.*
