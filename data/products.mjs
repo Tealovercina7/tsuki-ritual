@@ -4,6 +4,7 @@
 //   - Never invent product names, prices or ingredients. Leave a TODO until you have checked them.
 //   - tried: true  → only for products you have really used ("Tried it" badge).
 //     tried: false → shown as "Not tried yet" so readers know.
+//   - sample: true → only tried as a free sample / tester ("Tried it (free sample)" badge).
 //   - url: ''      → the button shows "Link coming soon" (nothing breaks).
 //   - image: only your OWN photos (put them in public/img/). Do not copy shop/brand images.
 //   - priceBand: 'under25' | '25to50' | 'over50' — check on the shop page (prices change).

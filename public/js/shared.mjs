@@ -37,7 +37,7 @@ export function productCard(p, ctx) {
   const concerns = (p.concerns || []).map((c) => (ctx.concerns?.[c]?.label || c)).join(', ');
   const partner = ctx.partners[p.partner]?.name || 'the shop';
   const badge = p.tried
-    ? '<span class="badge tried">✓ Tried it</span>'
+    ? `<span class="badge tried">✓ Tried it${p.sample ? ' (free sample)' : ''}</span>`
     : '<span class="badge untried">Not tried yet</span>';
   const btn = p.url
     ? `<a class="btn btn-shop" href="${esc(p.url)}" target="_blank" rel="sponsored noopener" data-aff="${esc(p.id)}" data-aff-partner="${esc(p.partner)}" data-aff-placement="${esc(ctx.placement || '')}">Check price at ${esc(partner)} <span aria-hidden="true">→</span></a>`

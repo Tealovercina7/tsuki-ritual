@@ -430,17 +430,28 @@ ${Object.keys(CATEGORIES).map((c) => categoryBlock(c, { ...CTX, placement: 'pick
 const page = (pathname, title, description, html) =>
   write(`${pathname.slice(1)}index.html`, layout({ title, description, pathname, body: `<article class="narrow prose page">${html.replace(/\[TODO:?([^\]]*)\]/g, '<mark class="todo">TODO:$1</mark>')}</article>` }));
 
-page('/about/', 'About', `About ${site.title} — simple Japanese self-care from my home in Japan.`, `
+page('/about/', 'About', `About ${site.title}: how to use the site, how products are labeled, and affiliate disclosure.`, `
 <h1>About ${esc(site.title)}</h1>
-<p>Hi, I’m ${esc(site.author.name)} — a 40-year-old woman living in Japan. ${esc(site.author.bio)}</p>
-<p>I’ve been a Japanese drugstore lover since my student days. My skin went from oily and breakout-prone in my twenties to dry in my late thirties, so I’ve had to relearn my routine more than once. Some favorites have stayed with me for twenty years (hello, my brown mascara); others I happily let go of. My favorite step? Cleansing at night — it’s when the day finally ends.</p>
-<h2>What I believe in</h2>
+<p>${esc(site.title)} is an English site about simple Japanese skincare and makeup, with a little zodiac fun. It is run by me, ${esc(site.author.name)}. Want to know why I made it? <a href="/blog/hello-im-tsuki/">Read my introduction</a>.</p>
+<h2>How to use this site</h2>
 <ul>
-<li><strong>Simple over complicated.</strong> I prefer a few gentle habits I can keep every day to a 10-step routine I’ll give up on next week.</li>
-<li><strong>Honest labels.</strong> Products I have actually used are marked <span class="badge tried">✓ Tried it</span>. Anything I haven’t tried is clearly marked <span class="badge untried">Not tried yet</span>.</li>
-<li><strong>Astrology for fun.</strong> I love the zodiac as a playful mirror for self-care preferences. It doesn’t decide your skin type or your health.</li>
-<li><strong>Not medical advice.</strong> I’m not a dermatologist. If you have a skin concern, please see a professional.</li>
-<li><strong>Clear about affiliate links.</strong> Some links on this site earn me a small commission. I always say so — <a href="/disclosure/">details here</a>.</li>
+<li><a href="/quiz/">Quiz</a>: find self-care ideas for your sign. Your birth date stays on your device.</li>
+<li><a href="/daily/">Daily</a>: today\u2019s beauty horoscope, based on the moon.</li>
+<li><a href="/zodiac/">Signs</a>: self-care ideas for each zodiac sign.</li>
+<li><a href="/picks/">Picks</a>: products by category.</li>
+<li><a href="/blog/">Journal</a>: routines and longer notes.</li>
+</ul>
+<h2>How products are labeled</h2>
+<ul>
+<li><span class="badge tried">✓ Tried it</span> I have used it myself.</li>
+<li><span class="badge tried">✓ Tried it (free sample)</span> I only tried a free sample or tester.</li>
+<li><span class="badge untried">Not tried yet</span> I haven\u2019t used it.</li>
+</ul>
+<h2>Disclosure</h2>
+<ul>
+<li><strong>Affiliate links.</strong> Some links on this site earn me a small commission, at no extra cost to you. Pages with affiliate links say so. <a href="/disclosure/">Details here</a>.</li>
+<li><strong>Astrology for fun.</strong> The zodiac is a playful way to think about self-care. It doesn\u2019t decide your skin type or your health.</li>
+<li><strong>Not medical advice.</strong> I\u2019m not a dermatologist. If you have a skin concern, please see a professional.</li>
 </ul>`);
 
 page('/privacy/', 'Privacy Policy', `How ${site.title} handles your data.`, `
