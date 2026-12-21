@@ -49,15 +49,15 @@ ${item(3, 'While blow-drying', 'Comb through as the warm air goes in')}
 ${foot('Read my routine →')}`,
   'pin-2-four-items': `<div class="moon"></div>
 <p class="eyebrow">Tried it myself</p>
-<h1>4 Japanese<br>hair-care items<br><em>I actually use</em></h1>
+<h1>5 Japanese<br>hair-care items<br><em>I actually use</em></h1>
 <p class="sub">Honest notes from a 40-year-old in Japan with long hair.</p>
 <div class="list tight">
 ${item(1, 'ROHTO Gyutto hair mask', 'Rinse-off, no waiting time')}
 ${item(2, 'ROHTO Gyutto hair milk', 'One of my best buys this year')}
 ${item(3, 'ORBIS hair milk', 'A brand I keep coming back to')}
-${item(4, 'LOVECHROME comb', 'Sturdy — hasn’t broken once')}
+${item(4, 'LOVECHROME combs (I have two)', 'My silver one hasn’t broken once')}
 </div>
-${foot('See all 4 →')}`,
+${foot('See all 5 →')}`,
   'pin-3-hair-milk': `<div class="moon"></div>
 <p class="eyebrow">J-beauty basics</p>
 <h1>What is a<br>Japanese<br><em>“hair milk”?</em></h1>

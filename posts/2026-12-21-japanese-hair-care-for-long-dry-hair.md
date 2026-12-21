@@ -1,7 +1,7 @@
 ---
 title: "My Japanese Hair Care Routine for Long, Dry Hair"
 slug: japanese-hair-care-for-long-dry-hair
-description: The four Japanese hair-care items I use for my long, dry hair — a comb, two hair milks and an in-shower mask — with honest notes on each.
+description: The Japanese hair-care items I use for my long, dry hair — two combs, two hair milks and an in-shower mask — with honest notes on each.
 date: 2026-12-21
 type: article
 signs: [taurus, leo, libra]
@@ -54,15 +54,21 @@ ORBIS is a Japanese brand I've trusted for a long time, so I keep repurchasing t
 
 To be honest, I'm not completely satisfied — I still wonder if there's something out there that could make my hair even silkier. I'll update this post if I find it.
 
-## The comb
+## The combs
+
+LOVECHROME is a Japanese comb brand, and I have two of their combs.
 
 {{product:lovechrome-1}}
 
-LOVECHROME is a Japanese comb brand. Mine was about ¥7,000, which felt like a lot for a comb at first.
+The first one is a classic silver comb. It was about ¥7,000, which felt like a lot for a comb at first.
 
 - It's **really sturdy** — it hasn't broken once.
 - I use it while blow-drying, and my hair comes together nicely.
 - Because it lasts, I think it's actually good value.
+
+{{product:lovechrome-2}}
+
+My second one is a gold, Pokémon 30th-anniversary Eevee model. It's a compact "bangs comb", which LOVECHROME suggests for your fringe and loose strands. I'll add my notes on it soon.
 
 ## One more thing that helps me
 

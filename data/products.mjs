@@ -111,11 +111,11 @@ export const PRODUCTS = [
     note: "My lips get rough easily, but this one didn't bother them — and the color stays until evening.",
     image: '',
   },
-  // Hair (2026-12-21). Impressions from the owner's own reviews. Names checked on official JP pages 2026-12-21 (no official English names exist: romanized). Comb model still to confirm with owner.
+  // Hair (2026-12-21). Impressions from the owner's own reviews. Names checked on official JP pages 2026-12-21 (no official English names exist: romanized). Silver comb model not identifiable from official pages (no silver comb listed at ~¥7,000) → described by color. Eevee comb identified on Pokémon Center Online (only Eevee model, ¥14,446).
   {
     id: 'lovechrome-1',
     brand: 'LOVECHROME',
-    name: "hair comb",
+    name: "comb (silver)",
     category: 'hair-comb',
     priceBand: '',
     concerns: [],
@@ -123,6 +123,19 @@ export const PRODUCTS = [
     partner: '',
     url: '',
     note: "About ¥7,000 in Japan, which felt like a lot — but it's so sturdy that it hasn't broken once. I use it while blow-drying, and my hair comes together nicely.",
+    image: '',
+  },
+  {
+    id: 'lovechrome-2',
+    brand: 'LOVECHROME',
+    name: "Pokémon 30th Anniversary K24GP Bangs Comb Gold (Eevee)",
+    category: 'hair-comb',
+    priceBand: '',
+    concerns: [],
+    tried: true,
+    partner: '',
+    url: '',
+    note: '', // impression: waiting for the owner (notes/weekly-questions.md)
     image: '',
   },
   {
