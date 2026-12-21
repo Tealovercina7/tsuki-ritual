@@ -11,7 +11,7 @@
 
 ## Pin 2 — pin-2-four-items.png
 - Title: 4 Japanese Hair Care Items I Actually Use (Honest Notes)
-- Description: The Japanese hair-care items in my bathroom right now: ROHTO's in-shower hair mask and hair milk, ORBIS hair milk and a LOVE CHROME comb. Honest notes from a 40-year-old in Japan with long hair, including what I'm still not fully happy with. #jbeauty #japanesebeauty #haircare #hairmilk #longhair
+- Description: The Japanese hair-care items in my bathroom right now: ROHTO's Gyutto hair mask and hair milk, ORBIS hair milk and a LOVECHROME comb. Honest notes from a 40-year-old in Japan with long hair, including what I'm still not fully happy with. #jbeauty #japanesebeauty #haircare #hairmilk #longhair
 - Link: https://tsuki-ritual.pages.dev/blog/japanese-hair-care-for-long-dry-hair/?utm_source=pinterest&utm_medium=social&utm_campaign=hair-routine-2
 
 ## Pin 3 — pin-3-hair-milk.png

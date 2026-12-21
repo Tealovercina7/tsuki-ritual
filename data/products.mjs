@@ -6,7 +6,9 @@
 //     tried: false → shown as "Not tried yet" so readers know.
 //   - sample: true → only tried as a free sample / tester ("Tried it (free sample)" badge).
 //   - url: ''      → the button shows "Link coming soon" (nothing breaks).
-//   - image: only your OWN photos (put them in public/img/). Do not copy shop/brand images.
+//   - image: your own photo (public/img/), or the image the affiliate program's own link tool supplies,
+//            used exactly as the program provides it and only if its terms allow images (Kokoro Japan: text links only).
+//            Never download/copy images from brand or shop pages.
 //   - priceBand: 'under25' | '25to50' | 'over50' — check on the shop page (prices change).
 
 // Shops / affiliate programs. Check each program's terms, payout method,
@@ -109,10 +111,10 @@ export const PRODUCTS = [
     note: "My lips get rough easily, but this one didn't bother them — and the color stays until evening.",
     image: '',
   },
-  // Hair (2026-12-21). Impressions from the owner's own reviews. Exact English names / comb model still to confirm.
+  // Hair (2026-12-21). Impressions from the owner's own reviews. Names checked on official JP pages 2026-12-21 (no official English names exist: romanized). Comb model still to confirm with owner.
   {
     id: 'lovechrome-1',
-    brand: 'LOVE CHROME',
+    brand: 'LOVECHROME',
     name: "hair comb",
     category: 'hair-comb',
     priceBand: '',
@@ -125,8 +127,8 @@ export const PRODUCTS = [
   },
   {
     id: 'rohto-1',
-    brand: 'ROHTO',
-    name: "Gyutto Corset Hair Milk",
+    brand: 'ROHTO Gyutto',
+    name: "Corset Hair Milk",
     category: 'hair-milk',
     priceBand: '',
     concerns: [],
@@ -138,8 +140,8 @@ export const PRODUCTS = [
   },
   {
     id: 'rohto-2',
-    brand: 'ROHTO',
-    name: "Gyutto Corset Hair Mask (in-shower)",
+    brand: 'ROHTO Gyutto',
+    name: "Corset Hair Mask (rinse-off)",
     category: 'hair-mask',
     priceBand: '',
     concerns: [],
@@ -152,7 +154,7 @@ export const PRODUCTS = [
   {
     id: 'orbis-2',
     brand: 'ORBIS',
-    name: "Essence-in Hair Milk",
+    name: "Essence In Hair Milk",
     category: 'hair-milk',
     priceBand: '',
     concerns: [],

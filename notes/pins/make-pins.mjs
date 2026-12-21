@@ -52,10 +52,10 @@ ${foot('Read my routine →')}`,
 <h1>4 Japanese<br>hair-care items<br><em>I actually use</em></h1>
 <p class="sub">Honest notes from a 40-year-old in Japan with long hair.</p>
 <div class="list tight">
-${item(1, 'ROHTO in-shower hair mask', 'No waiting time')}
-${item(2, 'ROHTO hair milk', 'One of my best buys this year')}
+${item(1, 'ROHTO Gyutto hair mask', 'Rinse-off, no waiting time')}
+${item(2, 'ROHTO Gyutto hair milk', 'One of my best buys this year')}
 ${item(3, 'ORBIS hair milk', 'A brand I keep coming back to')}
-${item(4, 'LOVE CHROME comb', 'Sturdy — hasn’t broken once')}
+${item(4, 'LOVECHROME comb', 'Sturdy — hasn’t broken once')}
 </div>
 ${foot('See all 4 →')}`,
   'pin-3-hair-milk': `<div class="moon"></div>

@@ -58,7 +58,7 @@ To be honest, I'm not completely satisfied — I still wonder if there's somethi
 
 {{product:lovechrome-1}}
 
-LOVE CHROME is a Japanese comb brand. Mine was about ¥7,000, which felt like a lot for a comb at first.
+LOVECHROME is a Japanese comb brand. Mine was about ¥7,000, which felt like a lot for a comb at first.
 
 - It's **really sturdy** — it hasn't broken once.
 - I use it while blow-drying, and my hair comes together nicely.
