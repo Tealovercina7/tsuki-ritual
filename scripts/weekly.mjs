@@ -126,7 +126,7 @@ async function draft() {
   const qs = queueStatus();
   const pending = posts().filter((p) => p.data.draft).length;
   const ready = qs.filter((q) => q.status === 'ready');
-  if (MOCK) { run.draftNote = 'APIキー未設定のため、自動の下書き作成はお休み'; return saveRun(); }
+  if (MOCK) { run.draftNote = '新しい下書きは、Claudeを開いたときにまとめて作成します（自動作成はオフ）'; return saveRun(); }
   if (pending >= MAX_PENDING) { run.draftNote = `確認待ちの下書きが${pending}本あるため、今週は追加なし`; return saveRun(); }
   for (const q of ready.slice(0, Math.min(MAX_NEW, MAX_PENDING - pending))) {
     const prods = q.products.map(byId);

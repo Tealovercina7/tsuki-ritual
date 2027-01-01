@@ -24,4 +24,4 @@
 - 手で動かす：`node scripts/weekly.mjs status`（キュー確認）／`node src/build.mjs --preview && node scripts/qa.mjs`
 
 ## 必要な設定
-- GitHub の Secrets に `ANTHROPIC_API_KEY`（無い間は自動下書きだけ止まり、チェックとレポートは動く）
+- `ANTHROPIC_API_KEY` は設定しない（本人の判断 2027-01-01）。週次の自動処理はチェックと週次メールだけ。下書き・感想の取り込み（英訳）は Claude Code を開いたときに行う（返信は data/inbox.json に原文のまま保存される）。
