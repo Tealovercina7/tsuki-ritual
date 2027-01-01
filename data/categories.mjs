@@ -86,6 +86,16 @@ export const CATEGORIES = {
     emoji: '💇‍♀️',
     blurb: 'A good comb is a quiet everyday tool. Many people like using one while blow-drying.',
   },
+  'brow-pencil': {
+    name: 'Eyebrow pencil',
+    emoji: '✏️',
+    blurb: 'Japanese drugstores have many very fine brow pencils for drawing soft, natural hair-like strokes.',
+  },
+  highlighter: {
+    name: 'Highlighter',
+    emoji: '✨',
+    blurb: 'A touch of glow on the high points of the face. Japanese highlighters often aim for a soft, dewy look.',
+  },
 };
 
 // Skin / makeup concerns asked in the quiz

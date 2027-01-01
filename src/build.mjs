@@ -8,7 +8,7 @@ import { marked } from 'marked';
 import site from '../site.config.mjs';
 import { SIGNS, SIGN_BY_ID } from '../data/zodiac.mjs';
 import { CATEGORIES, CONCERNS, BUDGETS } from '../data/categories.mjs';
-import { PRODUCTS, PARTNERS, ASTROLOGY_SERVICE } from '../data/products.mjs';
+import { PRODUCTS as ALL_PRODUCTS, PARTNERS, ASTROLOGY_SERVICE } from '../data/products.mjs';
 import { sunIngresses, dailyEntry } from './astro.mjs';
 import { esc, productCard, categoryBlock, resultFor, moonSVG } from '../public/js/shared.mjs';
 import { findIssues, hasTodo } from '../scripts/compliance.mjs';
@@ -19,7 +19,6 @@ const OUT = 'dist';
 const BRANCH = process.env.CF_PAGES_BRANCH || '';
 const PREVIEW = process.argv.includes('--preview') || (BRANCH !== '' && BRANCH !== 'main');
 const URL_BASE = site.url.replace(/\/$/, '');
-const CTX = { categories: CATEGORIES, partners: PARTNERS, products: PRODUCTS, concerns: CONCERNS };
 
 const DISCLOSURE_SHORT =
   'This page contains affiliate links. If you buy through them, I may earn a small commission at no extra cost to you. Prices and stock can change — please check the shop’s page. <a href="/disclosure/">Learn more</a>.';
@@ -68,6 +67,11 @@ const posts = fs
   .filter((p) => PREVIEW || !p.draft)
   .sort((a, b) => b.date.localeCompare(a.date));
 
+// Products marked draft: true stay hidden on the public site until a published post uses them.
+const usedByPublished = new Set(posts.filter((p) => !p.draft).flatMap((p) => [...p.content.matchAll(/\{\{product:([\w-]+)\}\}/g)].map((m) => m[1])));
+const PRODUCTS = ALL_PRODUCTS.filter((p) => PREVIEW || !p.draft || usedByPublished.has(p.id));
+const CTX = { categories: CATEGORIES, partners: PARTNERS, products: PRODUCTS, concerns: CONCERNS };
+
 // Markdown with shortcodes:
 //   {{product:elixir-1}}   → one product card
 //   {{category:sunscreen}} → category blurb + its products
@@ -82,7 +86,7 @@ function renderMarkdown(md, placement) {
   let html = md
     .replace(/^:::note\s*\n([\s\S]*?)\n:::\s*$/gm, (_, t) => hold(`<aside class="note">${marked.parse(t)}</aside>`))
     .replace(/^\{\{product:([\w-]+)\}\}\s*$/gm, (_, id) => {
-      const p = PRODUCTS.find((x) => x.id === id);
+      const p = ALL_PRODUCTS.find((x) => x.id === id);
       if (!p) warnings.push(`unknown product id in post: ${id}`);
       return p ? hold(`<div class="product-grid single">${productCard(p, ctx)}</div>`) : '';
     })
@@ -496,6 +500,27 @@ page('/disclosure/', 'Affiliate Disclosure', `Affiliate disclosure for ${site.ti
 <h2>Tokyo Found</h2>
 <p>I am a Tokyo Found partner. Links that say “Shop at Tokyo Found” are affiliate links: if you order through one, I may earn a commission, at no extra cost to you. These links go to the Tokyo Found home page, not to a specific product, so please check there which items are available.</p>
 <p>${NOT_ADVICE}</p>`);
+
+// Weekly report (preview build only): notes/weekly/latest.json, written by scripts/weekly.mjs
+if (PREVIEW && fs.existsSync('notes/weekly/latest.json')) {
+  const r = JSON.parse(fs.readFileSync('notes/weekly/latest.json', 'utf8'));
+  const li = (a) => a.map((x) => `<li>${x}</li>`).join('');
+  write('report/index.html', layout({
+    title: `Weekly report ${r.date}`, description: 'Weekly preview report (private).', pathname: '/report/', noindex: true,
+    body: `<article class="narrow prose page" lang="ja">
+<h1>今週のプレビュー（${esc(r.date)}）</h1>
+<h2>公開してよいか確認したい記事</h2>
+${r.drafts.length ? `<ol>${r.drafts.map((d) => `<li><a href="/blog/${esc(d.slug)}/">${esc(d.title)}</a>${d.isNew ? ' <b class="draft-tag">NEW</b>' : ''}${d.note ? ` — ${esc(d.note)}` : ''}</li>`).join('')}</ol>` : '<p>今週の下書きはありません。</p>'}
+${r.alsoGoesLive?.length ? `<p class="small">公開OKのとき一緒に本番に出るもの：${esc(r.alsoGoesLive.join('、'))}</p>` : ''}
+<h2>感想が足りない商品</h2>
+${r.missing.length ? `<ul>${li(r.missing.map(esc))}</ul>` : '<p>なし</p>'}
+<h2>自動チェック</h2>
+<ul>${li(r.checks.map((c) => `${c.ok ? '✓' : '⚠'} ${esc(c.label)}${c.detail ? `：${esc(c.detail)}` : ''}`))}</ul>
+<h2>Pinterest用ピン（公開後に投稿）</h2>
+${r.pins.length ? `<ul>${li(r.pins.map((p) => `${esc(p.post)}：${p.count}枚（notes/pins/${esc(p.slug)}/）`))}</ul>` : '<p>なし</p>'}
+</article>`,
+  }));
+}
 
 write('404.html', layout({ title: 'Page not found', description: 'Page not found.', pathname: '/404', noindex: true, body: `<section class="narrow center"><h1>Lost among the stars ✦</h1><p>This page doesn’t exist.</p><a class="btn" href="/">Back home</a></section>` }));
 

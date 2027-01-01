@@ -1,14 +1,12 @@
 # Writes draft posts and opens a pull request for you to review.
-#   Weekly moon ritual  : every Thursday (for next week)
-#   Monthly sign picks  : on the 20th (for next month)
+#   Weekly moon ritual / Monthly sign picks — manual only now (see weekly.yml)
 # Merge the pull request = publish. Close it = throw the draft away.
 
 name: Draft posts
 
 on:
-  schedule:
-    - cron: '0 0 * * 4'   # Thursdays 00:00 UTC (09:00 in Japan)
-    - cron: '0 1 20 * *'  # 20th of each month 01:00 UTC
+  # Schedules turned off 2027-01-01: the weekly batch (weekly.yml) is now the one weekly flow.
+  # Run by hand from the Actions tab if a moon/monthly draft is wanted.
   workflow_dispatch:
     inputs:
       kind:

@@ -1,3 +1,4 @@
+import IMPRESSIONS from './impressions.json' with { type: 'json' };
 // ★ All affiliate links live in this ONE file. Edit here → every page updates on the next build.
 //
 // Rules (please keep):
@@ -9,6 +10,9 @@
 //   - image: your own photo (public/img/), or the image the affiliate program's own link tool supplies,
 //            used exactly as the program provides it and only if its terms allow images (Kokoro Japan: text links only).
 //            Never download/copy images from brand or shop pages.
+//   - draft: true → hidden on the public site until a PUBLISHED post uses it (shown on the preview).
+//   - note: her real impression only. Impressions she sends later are stored in data/impressions.json
+//           (filled in automatically by the weekly job) and used when note is empty.
 //   - priceBand: 'under25' | '25to50' | 'over50' — check on the shop page (prices change).
 
 // Shops / affiliate programs. Check each program's terms, payout method,
@@ -114,6 +118,7 @@ export const PRODUCTS = [
   // Hair (2026-12-21). Impressions from the owner's own reviews. Names checked on official JP pages 2026-12-21 (no official English names exist: romanized). Silver comb model not identifiable from official pages (no silver comb listed at ~¥7,000) → described by color. Eevee comb identified on Pokémon Center Online (only Eevee model, ¥14,446).
   {
     id: 'lovechrome-1',
+    draft: true,
     brand: 'LOVECHROME',
     name: "comb (silver)",
     category: 'hair-comb',
@@ -127,6 +132,7 @@ export const PRODUCTS = [
   },
   {
     id: 'lovechrome-2',
+    draft: true,
     brand: 'LOVECHROME',
     name: "Pokémon 30th Anniversary K24GP Bangs Comb Gold (Eevee)",
     category: 'hair-comb',
@@ -135,11 +141,13 @@ export const PRODUCTS = [
     tried: true,
     partner: '',
     url: '',
-    note: '', // impression: waiting for the owner (notes/weekly-questions.md)
+    note: '', // impression: waiting for the owner (asked in the weekly report)
+    ja: 'ラブクロム ポケモン30周年 イーブイ（ゴールドのバングスコーム）',
     image: '',
   },
   {
     id: 'rohto-1',
+    draft: true,
     brand: 'ROHTO Gyutto',
     name: "Corset Hair Milk",
     category: 'hair-milk',
@@ -153,6 +161,7 @@ export const PRODUCTS = [
   },
   {
     id: 'rohto-2',
+    draft: true,
     brand: 'ROHTO Gyutto',
     name: "Corset Hair Mask (rinse-off)",
     category: 'hair-mask',
@@ -166,6 +175,7 @@ export const PRODUCTS = [
   },
   {
     id: 'orbis-2',
+    draft: true,
     brand: 'ORBIS',
     name: "Essence In Hair Milk",
     category: 'hair-milk',
@@ -177,10 +187,43 @@ export const PRODUCTS = [
     note: "I trust ORBIS, so I keep repurchasing it and use it with their hair oil. To be honest, I still wonder if something could make my hair even silkier.",
     image: '',
   },
+  // Drugstore makeup (2027-01-01). Impressions from the owner's own reviews. No official English names exist:
+  // romanized from the Japanese names (CEZANNE 超細芯アイブロウ 03 ナチュラルブラウン, 0.9mm, ¥550 / &be グロウハイライター 3g).
+  {
+    id: 'cezanne-1',
+    draft: true,
+    brand: 'CEZANNE',
+    name: "Ultra-Fine Eyebrow Pencil (03 Natural Brown)",
+    category: 'brow-pencil',
+    priceBand: 'under25',
+    concerns: ['makeup-longevity'],
+    tried: true,
+    partner: '',
+    url: '',
+    note: "About ¥550 in Japan. I keep repurchasing it — after this one, other pencils feel too thick to draw with.",
+    image: '',
+  },
+  {
+    id: 'andbe-1',
+    draft: true,
+    brand: '&be',
+    name: "Glow Highlighter",
+    category: 'highlighter',
+    priceBand: '',
+    concerns: ['dullness'],
+    tried: true,
+    partner: '',
+    url: '',
+    note: "A really noticeable glow — not pearly, but a wet-looking shine.",
+    image: '',
+  },
   // Copy a block above to add more. Example of a product you have NOT used yet:
   // { id: 'xxx-1', brand: 'TODO', name: 'TODO', category: 'cleansing-oil', priceBand: '', concerns: ['pores'],
   //   tried: false, partner: 'smikie', url: '', note: '', image: '' },
 ];
+
+// Impressions she sent later (weekly job → data/impressions.json) fill empty notes.
+for (const p of PRODUCTS) if (!p.note && IMPRESSIONS[p.id]?.en) p.note = IMPRESSIONS[p.id].en;
 
 // One "astrology service" slot on the result page (e.g. a birth-chart reading affiliate).
 export const ASTROLOGY_SERVICE = {

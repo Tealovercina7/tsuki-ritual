@@ -6,6 +6,7 @@ date: 2026-12-21
 type: article
 signs: [taurus, leo, libra]
 draft: true
+queue: hair-routine
 ---
 
 My hair is long, and the ends dry out easily. For years I've been looking for the simplest way to keep it from looking frizzy — without spending an hour on it every night.

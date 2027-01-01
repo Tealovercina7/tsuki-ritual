@@ -1,0 +1,86 @@
+# Weekly preview (Thursdays 09:00 Japan time). Never touches the public site.
+#   1. Reads her replies on last week's report issue (impressions → data/impressions.json)
+#   2. Writes up to 3 draft posts + Pinterest pins from READY items in data/queue.mjs (needs the ANTHROPIC_API_KEY secret)
+#   3. Builds the preview, runs the checks (links, name spelling, disclosure, banned claims, mobile overflow)
+#   4. Pushes to the "preview" branch → https://preview.tsuki-ritual.pages.dev
+#   5. Opens ONE issue "今週のプレビュー" (GitHub emails it to her). She replies "公開OK" → publish.yml
+name: Weekly preview
+
+on:
+  schedule:
+    - cron: '0 0 * * 4'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  issues: write
+
+concurrency: weekly-preview
+
+jobs:
+  weekly:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: preview
+          fetch-depth: 0
+      - name: Git user
+        run: |
+          git config user.name "tsuki-ritual-bot"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+      - name: Bring in the public site (main)
+        run: git merge --no-edit origin/main
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: npm
+      - run: npm ci
+
+      - name: Read her replies on last week's report
+        uses: actions/github-script@v7
+        with:
+          script: |
+            const fs = require('fs');
+            fs.mkdirSync('.weekly', { recursive: true });
+            const { data: issues } = await github.rest.issues.listForRepo({ ...context.repo, labels: 'weekly-report', state: 'all', per_page: 1, sort: 'created', direction: 'desc' });
+            let out = [];
+            if (issues.length) {
+              const comments = await github.paginate(github.rest.issues.listComments, { ...context.repo, issue_number: issues[0].number, per_page: 100 });
+              out = comments.filter((c) => c.user.login === context.repo.owner).map((c) => ({ body: c.body, created_at: c.created_at }));
+            }
+            fs.writeFileSync('.weekly/comments.json', JSON.stringify(out));
+            core.info(`${out.length} reply(ies)`);
+
+      - name: Impressions from her replies
+        run: node scripts/weekly.mjs ingest
+        env:
+          ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+      - name: Draft up to 3 posts + pins
+        run: node scripts/weekly.mjs draft
+        env:
+          ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+      - name: Build the preview
+        run: node src/build.mjs --preview
+      - name: Checks
+        run: node scripts/qa.mjs
+      - name: Report
+        run: node scripts/weekly.mjs report
+
+      - name: Push to preview
+        run: |
+          git add posts notes data
+          git diff --cached --quiet || git commit -m "Weekly preview $(TZ=Asia/Tokyo date +%F)"
+          git push origin HEAD:preview
+
+      - name: Send the weekly report (one issue)
+        uses: actions/github-script@v7
+        with:
+          script: |
+            const fs = require('fs');
+            const body = fs.readFileSync('.weekly/issue.md', 'utf8');
+            try { await github.rest.issues.createLabel({ ...context.repo, name: 'weekly-report', color: 'f3d3da' }); } catch (e) {}
+            const open = await github.paginate(github.rest.issues.listForRepo, { ...context.repo, labels: 'weekly-report', state: 'open' });
+            for (const i of open) await github.rest.issues.update({ ...context.repo, issue_number: i.number, state: 'closed' });
+            const date = new Date(Date.now() + 9 * 3600e3).toISOString().slice(0, 10);
+            await github.rest.issues.create({ ...context.repo, title: `🌙 今週のプレビュー（${date}）`, body, labels: ['weekly-report'] });

@@ -1,0 +1,108 @@
+{
+  "date": "2027-01-01",
+  "drafts": [
+    {
+      "slug": "japanese-pore-care-at-40",
+      "title": "My Pore Care at 40: Japanese Oil Cleansing and a Pore Serum Oil",
+      "isNew": true,
+      "note": ""
+    },
+    {
+      "slug": "long-lasting-japanese-drugstore-makeup",
+      "title": "Japanese Drugstore Makeup That Lasts: My 20-Year Mascara and a Lip Color",
+      "isNew": true,
+      "note": ""
+    },
+    {
+      "slug": "lululun-over45-sheet-mask-review",
+      "title": "LuLuLun OVER45 Camellia Pink Sheet Mask: My Honest Note",
+      "isNew": true,
+      "note": ""
+    },
+    {
+      "slug": "japanese-hair-care-for-long-dry-hair",
+      "title": "My Japanese Hair Care Routine for Long, Dry Hair",
+      "isNew": false,
+      "note": ""
+    },
+    {
+      "slug": "best-j-beauty-cleansing-oils",
+      "title": "Best J-Beauty Cleansing Oils for Busy Women",
+      "isNew": false,
+      "note": ""
+    },
+    {
+      "slug": "simple-japanese-skincare-routine-over-40",
+      "title": "A Simple Japanese Skincare Routine for Women Over 40",
+      "isNew": false,
+      "note": ""
+    },
+    {
+      "slug": "zodiac-sign-skincare-habits",
+      "title": "What Your Zodiac Sign Says About Your Skincare Habits",
+      "isNew": false,
+      "note": ""
+    }
+  ],
+  "missing": [
+    "ラブクロム ポケモン30周年 イーブイ（ゴールドのバングスコーム）",
+    "ヴィセ ハイライト",
+    "キャンメイク クリーミータッチライナー",
+    "クレ・ド・ポー ボーテ 化粧水",
+    "クレ・ド・ポー ボーテ 乳液",
+    "クレ・ド・ポー ボーテ 導入美容液",
+    "エリクシール 美容液",
+    "エリクシール レチノール（トライアル）",
+    "エリクシール ファーミングクリーム（トライアル）",
+    "コスメデコルテ リポソーム"
+  ],
+  "checks": [
+    {
+      "label": "リンク切れ",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "label": "商品名の表記ゆれ",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "label": "アフィリエイト開示",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "label": "割引・最安・在庫・アメブロ",
+      "ok": false,
+      "detail": "/report/: アメブロへの言及"
+    },
+    {
+      "label": "スマホ表示のはみ出し（33ページ, 幅375px）",
+      "ok": true,
+      "detail": ""
+    }
+  ],
+  "pins": [
+    {
+      "post": "My Pore Care at 40: Japanese Oil Cleansing and a Pore Serum Oil",
+      "slug": "japanese-pore-care-at-40",
+      "count": 3
+    },
+    {
+      "post": "Japanese Drugstore Makeup That Lasts: My 20-Year Mascara and a Lip Color",
+      "slug": "long-lasting-japanese-drugstore-makeup",
+      "count": 3
+    },
+    {
+      "post": "LuLuLun OVER45 Camellia Pink Sheet Mask: My Honest Note",
+      "slug": "lululun-over45-sheet-mask-review",
+      "count": 3
+    }
+  ],
+  "alsoGoesLive": [
+    "Tokyo Foundのリンク枠（トップ・記事末尾・フッター）"
+  ],
+  "draftNote": "",
+  "ingest": null
+}
