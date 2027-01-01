@@ -23,6 +23,22 @@ const CTX = { categories: CATEGORIES, partners: PARTNERS, products: PRODUCTS, co
 
 const DISCLOSURE_SHORT =
   'This page contains affiliate links. If you buy through them, I may earn a small commission at no extra cost to you. Prices and stock can change — please check the shop’s page. <a href="/disclosure/">Learn more</a>.';
+// Tokyo Found partner link (one link to their home page — no product links exist).
+// 10% of order value, purchases within 30 days of the click. Every placement must say it is an affiliate link.
+const TOKYO_FOUND_URL = 'https://www.tokyofound.com/r/UUABZ3JH';
+const tfAttrs = (placement) =>
+  `href="${TOKYO_FOUND_URL}" target="_blank" rel="sponsored nofollow noopener" data-aff="tokyo-found" data-aff-partner="tokyofound" data-aff-placement="${esc(placement)}"`;
+// Reusable "Shop at Tokyo Found" box. Never says a specific product is sold there (not confirmed).
+const tokyoFoundBox = (placement) => `<aside class="tf-box" aria-labelledby="tf-${esc(placement)}">
+  <p class="tf-label"><span class="badge tf-badge">Affiliate link</span></p>
+  <h2 id="tf-${esc(placement)}">Shop Japanese beauty at Tokyo Found</h2>
+  <p>If you would like to try Japanese skincare and makeup, you can shop through my Tokyo Found link. I may earn a commission if you buy through this link, at no extra cost to you.</p>
+  <a class="btn tf-btn" ${tfAttrs(placement)}>Shop at Tokyo Found <span aria-hidden="true">↗</span><span class="visually-hidden"> (affiliate link, opens in a new tab)</span></a>
+  <p class="tf-fine">The link opens the Tokyo Found home page, not a specific product. Items, prices and stock are set by Tokyo Found — please check there.</p>
+</aside>`;
+const tokyoFoundFoot = () =>
+  `<p class="tf-foot">Shop Japanese beauty at <a ${tfAttrs('footer')}>Tokyo Found<span class="visually-hidden"> (opens in a new tab)</span></a> <span class="tf-foot-tag">(affiliate link — I may earn a commission, at no extra cost to you)</span></p>`;
+
 const NOT_ADVICE = 'This is for entertainment and self-reflection, not medical advice.';
 
 fs.rmSync(OUT, { recursive: true, force: true });
@@ -157,6 +173,7 @@ ${PREVIEW ? '<div class="preview-bar">PREVIEW — drafts are visible. Not the pu
 ${body}
 </main>
 <footer class="site-foot">
+  ${tokyoFoundFoot()}
   <p class="foot-disclosure">${DISCLOSURE_SHORT}</p>
   <p>${NOT_ADVICE}</p>
   <nav aria-label="Footer"><a href="/about/">About</a> · <a href="/privacy/">Privacy</a> · <a href="/disclosure/">Affiliate disclosure</a> · <a href="/weekly/">Weekly</a> · <a href="/monthly/">Monthly</a></nav>
@@ -205,6 +222,8 @@ write(
 </section>
 
 <div id="daily-mini" class="daily-mini"><a class="mini-moon" href="/daily/">${moonSVG(90, 72)}<span><span class="eyebrow">Today's beauty horoscope</span><br><strong>See today's moon ritual →</strong></span></a></div>
+
+${tokyoFoundBox('home')}
 
 <section class="section">
   <h2 class="section-title">Explore by sign</h2>
@@ -404,6 +423,7 @@ for (const p of posts) {
   </header>
   <div class="prose">${renderMarkdown(p.content, `post-${p.slug}`)}</div>
   ${signLinks ? `<p class="chips">${signLinks}</p>` : ''}
+  ${!p.draft && p.tokyoFound !== false ? tokyoFoundBox(`post-${p.slug}`) : ''}
   <aside class="card soft center"><p><strong>Which ritual fits you?</strong></p><a class="btn" href="/quiz/">Take the zodiac quiz →</a></aside>
   <p class="small center not-advice">${NOT_ADVICE}</p>
 </article>`,
@@ -473,6 +493,8 @@ page('/disclosure/', 'Affiliate Disclosure', `Affiliate disclosure for ${site.ti
 <li><strong>Prices, stock and shipping change often.</strong> Please always check the latest details on the shop’s page before buying.</li>
 <li>Price ranges shown here are approximate and were checked when the page was written.</li>
 </ul>
+<h2>Tokyo Found</h2>
+<p>I am a Tokyo Found partner. Links that say “Shop at Tokyo Found” are affiliate links: if you order through one, I may earn a commission, at no extra cost to you. These links go to the Tokyo Found home page, not to a specific product, so please check there which items are available.</p>
 <p>${NOT_ADVICE}</p>`);
 
 write('404.html', layout({ title: 'Page not found', description: 'Page not found.', pathname: '/404', noindex: true, body: `<section class="narrow center"><h1>Lost among the stars ✦</h1><p>This page doesn’t exist.</p><a class="btn" href="/">Back home</a></section>` }));
