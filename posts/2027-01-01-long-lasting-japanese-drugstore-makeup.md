@@ -1,11 +1,16 @@
 ---
-title: "Japanese Drugstore Makeup That Lasts: My 20-Year Mascara and a Lip Color"
+title: 'Japanese Drugstore Makeup That Lasts: My 20-Year Mascara and a Lip Color'
 slug: long-lasting-japanese-drugstore-makeup
-description: Two Japanese drugstore makeup items I rely on for long days — a brown mascara I have used for 20 years and a lip color that stays until evening.
-date: 2027-01-01
+description: >-
+  Two Japanese drugstore makeup items I rely on for long days — a brown mascara
+  I have used for 20 years and a lip color that stays until evening.
+date: '2027-01-01'
 type: article
-signs: [virgo, capricorn, gemini]
-draft: true
+signs:
+  - virgo
+  - capricorn
+  - gemini
+draft: false
 queue: long-wear-makeup
 ---
 

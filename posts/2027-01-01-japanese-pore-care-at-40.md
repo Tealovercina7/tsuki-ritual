@@ -1,12 +1,19 @@
 ---
-title: "My Pore Care at 40: Japanese Oil Cleansing and a Pore Serum Oil"
+title: 'My Pore Care at 40: Japanese Oil Cleansing and a Pore Serum Oil'
 slug: japanese-pore-care-at-40
-description: The two Japanese pore-care items I use at 40 — a cleansing oil I keep repurchasing and a pore serum oil that might finally be the one for me.
-date: 2027-01-01
+description: >-
+  The two Japanese pore-care items I use at 40 — a cleansing oil I keep
+  repurchasing and a pore serum oil that might finally be the one for me.
+date: 2027-01-01T00:00:00.000Z
 type: article
-signs: [scorpio, virgo, aries]
+signs:
+  - scorpio
+  - virgo
+  - aries
 draft: true
 queue: pore-care
+review:
+  - 本人の希望（2027-01-01）：アメブロの感想をもとに内容を厚くしてから公開。アメブロへのリンク・言及はしない
 ---
 
 I have been trying pore care since my twenties. Cleansers, serums, masks — I've tried a lot.
