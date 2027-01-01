@@ -50,3 +50,9 @@
    - 高級ライン×ドラコスの比較。化粧水以外は感想待ち。レチノール記事にも分けられる。
 
 ※日本製かどうか、Kokoro Japan などで扱いがあるかは未確認（承認後にチェック）。
+
+## 公式ページでの名前確認（2026-12-21）
+- ロート：ブランド名「Gyutto（ギュット）」。「ギュット コルセットヘアミルク」120g（洗い流さない） https://jp.rohto.com/gyutto/corsethairmilk ／「ギュットコルセットヘアマスク」200g（洗い流す） https://jp.rohto.com/gyutto/corsethairmask 。公式の英語名はなし → サイトでは "ROHTO Gyutto Corset Hair Milk / Corset Hair Mask"
+- オルビス：「エッセンスインヘアミルク」140g https://www.orbis.co.jp/small/1452050/ 。公式の英語名はなし。海外ショップの表記に合わせて "Essence In Hair Milk"
+- ラブクロム：公式サイトの英字表記は「LOVECHROME」（スペースなし）。モデルは公式ページからは特定できない（Yumiの「約7,000円」とFツキ シルバーの4,620円が合わない）→ 本人に確認
+- 画像：自分の写真の代わりに、アフィリエイトのリンク作成ツールが出す画像を使う方針（Yumi 2026-12-21）。ただし Kokoro Japan はテキストリンクのみ

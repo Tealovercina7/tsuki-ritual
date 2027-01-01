@@ -71,6 +71,31 @@ export const CATEGORIES = {
     emoji: '♨️',
     blurb: 'Inspired by Japanese onsen culture. A warm bath is a lovely wind-down ritual.',
   },
+  'hair-milk': {
+    name: 'Leave-in hair milk',
+    emoji: '🪮',
+    blurb: 'A light, milky leave-in for towel-dried hair. Many people in Japan use one before blow-drying.',
+  },
+  'hair-mask': {
+    name: 'In-shower hair mask',
+    emoji: '🚿',
+    blurb: 'A rinse-off treatment for the bath or shower. A small extra step on nights when your ends feel dry.',
+  },
+  'hair-comb': {
+    name: 'Hair comb',
+    emoji: '💇‍♀️',
+    blurb: 'A good comb is a quiet everyday tool. Many people like using one while blow-drying.',
+  },
+  'brow-pencil': {
+    name: 'Eyebrow pencil',
+    emoji: '✏️',
+    blurb: 'Japanese drugstores have many very fine brow pencils for drawing soft, natural hair-like strokes.',
+  },
+  highlighter: {
+    name: 'Highlighter',
+    emoji: '✨',
+    blurb: 'A touch of glow on the high points of the face. Japanese highlighters often aim for a soft, dewy look.',
+  },
 };
 
 // Skin / makeup concerns asked in the quiz

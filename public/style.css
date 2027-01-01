@@ -206,3 +206,20 @@ mark.todo { background: #ffe9a8; color: #6b5300; padding: 0 .3em; border-radius:
   .site-head nav ul { justify-content: space-between; gap: 0; }
   .site-head nav a { padding: .3rem .45rem; font-size: .9rem; }
 }
+
+/* ---------- Tokyo Found partner box (affiliate) ---------- */
+.visually-hidden { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+.tf-box {
+  position: relative; max-width: 720px; margin: 2rem auto; padding: 1.5rem 1.3rem 1.3rem; text-align: center;
+  background: linear-gradient(135deg, #fff5f7, #f6f0fb 60%, #fdf6e7); border: 1.5px dashed var(--sakura); border-radius: var(--radius); box-shadow: var(--shadow);
+}
+.tf-box::before { content: '☾ ✿'; position: absolute; top: .7rem; right: 1rem; color: var(--gold); font-size: .95rem; letter-spacing: .3em; }
+.tf-box h2 { margin: .3rem 0 .5rem; }
+.tf-box p { margin: 0 auto .9rem; max-width: 34em; }
+.tf-label { margin: 0 !important; }
+.tf-badge { background: #fff; color: var(--sakura-deep); border: 1px solid var(--sakura); }
+.tf-btn { display: flex; align-items: center; justify-content: center; gap: .4em; width: 100%; max-width: 340px; min-height: 52px; margin: 0 auto .9rem; font-size: 1.05rem; text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: .2em; }
+.tf-fine { font-size: .8rem; color: var(--ink-soft); margin-bottom: 0 !important; }
+.tf-foot { font-size: .88rem; }
+.tf-foot a { color: var(--sakura-deep); font-weight: 700; text-decoration: underline; text-underline-offset: .15em; display: inline-block; padding: .35em .1em; }
+.tf-foot-tag { display: block; font-size: .78rem; }
