@@ -1,0 +1,79 @@
+# Publishes ONLY when she replies on a weekly report issue with a first line starting "公開OK".
+#   "公開OK"      → every draft listed in that issue
+#   "公開OK 1 3"  → only drafts 1 and 3
+# Merges preview into main, sets the approved drafts to draft: false, runs the checks (must pass), pushes main.
+name: Publish on 公開OK
+
+on:
+  issue_comment:
+    types: [created]
+
+permissions:
+  contents: write
+  issues: write
+
+concurrency: publish
+
+jobs:
+  publish:
+    if: >-
+      github.event.issue.pull_request == null &&
+      contains(github.event.issue.labels.*.name, 'weekly-report') &&
+      github.event.comment.user.login == github.repository_owner
+    runs-on: ubuntu-latest
+    steps:
+      - name: Is this a 公開OK?
+        id: ok
+        env:
+          COMMENT: ${{ github.event.comment.body }}
+        run: |
+          first=$(printf '%s\n' "$COMMENT" | head -n1 | sed 's/ＯＫ/OK/g; s/ｏｋ/ok/g')
+          if printf '%s' "$first" | grep -Eiq '^[[:space:]]*公開[[:space:]]*OK'; then echo "go=1" >> "$GITHUB_OUTPUT"; else echo "go=0" >> "$GITHUB_OUTPUT"; fi
+      - uses: actions/checkout@v4
+        if: steps.ok.outputs.go == '1'
+        with:
+          ref: main
+          fetch-depth: 0
+      - uses: actions/setup-node@v4
+        if: steps.ok.outputs.go == '1'
+        with:
+          node-version: 24
+          cache: npm
+      - name: Merge preview and mark approved drafts as published
+        if: steps.ok.outputs.go == '1'
+        env:
+          BODY: ${{ github.event.issue.body }}
+          COMMENT: ${{ github.event.comment.body }}
+        run: |
+          git config user.name "tsuki-ritual-bot"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git merge --no-edit origin/preview
+          npm ci
+          mkdir -p .weekly
+          printf '%s' "$BODY" > .weekly/body.txt
+          printf '%s' "$COMMENT" > .weekly/comment.txt
+          node scripts/publish.mjs .weekly/body.txt .weekly/comment.txt
+      - name: Build the public site and check it (must pass)
+        if: steps.ok.outputs.go == '1'
+        run: |
+          node src/build.mjs
+          node scripts/qa.mjs --strict
+      - name: Push
+        if: steps.ok.outputs.go == '1'
+        run: |
+          git add posts
+          git diff --cached --quiet || git commit -m "Publish (approved in issue #${{ github.event.issue.number }})"
+          git push origin HEAD:main
+          git push origin HEAD:preview
+      - name: Tell her the result
+        if: always() && steps.ok.outputs.go == '1'
+        uses: actions/github-script@v7
+        with:
+          script: |
+            const fs = require('fs');
+            let msg;
+            const r = fs.existsSync('.weekly/publish.json') ? JSON.parse(fs.readFileSync('.weekly/publish.json', 'utf8')) : null;
+            if ('${{ job.status }}' !== 'success' || !r) msg = '⚠ 公開の途中でチェックに引っかかったため、本番は変更していません。こちらで確認して直します。';
+            else if (!r.published.length) msg = `公開できる下書きがありませんでした。${r.skipped.length ? `\n見送り：${r.skipped.join('、')}` : ''}`;
+            else msg = `✅ 公開しました（反映まで数分）\n${r.published.map((p) => `- [${p.title}](https://tsuki-ritual.pages.dev/blog/${p.slug}/)`).join('\n')}${r.skipped.length ? `\n\n見送り：${r.skipped.join('、')}` : ''}\n\nPinterestのピン：${r.published.map((p) => `notes/pins/${p.slug}/pins.md`).join('、')}`;
+            await github.rest.issues.createComment({ ...context.repo, issue_number: context.issue.number, body: msg });
