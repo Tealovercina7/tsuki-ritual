@@ -1,17 +1,14 @@
 {
   "date": "2027-01-01",
+  "stats": [
+    "アクセス解析の設定待ち（Cloudflareのトークン未登録）"
+  ],
   "drafts": [
     {
       "slug": "japanese-pore-care-at-40",
       "title": "My Pore Care at 40: Japanese Oil Cleansing and a Pore Serum Oil",
       "isNew": true,
-      "note": ""
-    },
-    {
-      "slug": "long-lasting-japanese-drugstore-makeup",
-      "title": "Japanese Drugstore Makeup That Lasts: My 20-Year Mascara and a Lip Color",
-      "isNew": true,
-      "note": ""
+      "note": "要確認の箇所あり（こちらで直してから再提出します）"
     },
     {
       "slug": "lululun-over45-sheet-mask-review",
@@ -22,12 +19,6 @@
     {
       "slug": "japanese-hair-care-for-long-dry-hair",
       "title": "My Japanese Hair Care Routine for Long, Dry Hair",
-      "isNew": false,
-      "note": ""
-    },
-    {
-      "slug": "best-j-beauty-cleansing-oils",
-      "title": "Best J-Beauty Cleansing Oils for Busy Women",
       "isNew": false,
       "note": ""
     },
@@ -74,11 +65,11 @@
     },
     {
       "label": "割引・最安・在庫・アメブロ",
-      "ok": false,
-      "detail": "/report/: アメブロへの言及"
+      "ok": true,
+      "detail": ""
     },
     {
-      "label": "スマホ表示のはみ出し（33ページ, 幅375px）",
+      "label": "スマホ表示のはみ出し（27ページ, 幅375px）",
       "ok": true,
       "detail": ""
     }
@@ -90,19 +81,12 @@
       "count": 3
     },
     {
-      "post": "Japanese Drugstore Makeup That Lasts: My 20-Year Mascara and a Lip Color",
-      "slug": "long-lasting-japanese-drugstore-makeup",
-      "count": 3
-    },
-    {
       "post": "LuLuLun OVER45 Camellia Pink Sheet Mask: My Honest Note",
       "slug": "lululun-over45-sheet-mask-review",
       "count": 3
     }
   ],
-  "alsoGoesLive": [
-    "Tokyo Foundのリンク枠（トップ・記事末尾・フッター）"
-  ],
+  "alsoGoesLive": [],
   "draftNote": "",
   "ingest": null
 }

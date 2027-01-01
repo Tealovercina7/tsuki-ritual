@@ -102,7 +102,7 @@ else {
   const PORT = 4399;
   const server = spawn(process.execPath, ['scripts/serve.mjs'], { env: { ...process.env, PORT: String(PORT) }, stdio: 'ignore' });
   await new Promise((r) => setTimeout(r, 1200));
-  const urls = pages.map((p) => p.url).filter((u) => !u.includes('404') && !u.startsWith('/_'));
+  const urls = pages.map((p) => p.url).filter((u) => !u.includes('404') && !u.startsWith('/_') && !u.startsWith('/count/'));
   const harness = `<!doctype html><body style="margin:0"><pre id="out">pending</pre><script>
 const urls=${JSON.stringify(urls)};const res={};let done=0;
 urls.forEach(u=>{const f=document.createElement('iframe');f.style.cssText='width:375px;height:800px;border:0;display:block';f.src=u;

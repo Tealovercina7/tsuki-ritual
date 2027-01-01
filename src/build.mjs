@@ -483,7 +483,8 @@ page('/privacy/', 'Privacy Policy', `How ${site.title} handles your data.`, `
 <h2>Your birth date</h2>
 <p>The zodiac quiz runs entirely in your browser. Your birth date and birth time are <strong>never sent to a server, never saved</strong> (not even in your browser storage), and never included in result links. Only your sun sign, concern and budget appear in the result page address.</p>
 <h2>Analytics</h2>
-<p>This site may use privacy-friendly analytics to count page views, quiz completions and link clicks, so I can see what is useful. These numbers are anonymous and are not used to identify you.</p>
+<p>I use <strong>Cloudflare Web Analytics</strong> to count page views, so I can see which pages are useful. According to Cloudflare, it does not collect or use visitors’ personal data, and it does not record the part of a web address after “?”. I only look at totals (for example, how many times a page was viewed).</p>
+<p>To count how often the “Shop at Tokyo Found” link is clicked, the click quietly opens a blank page on this site (under <code>/count/</code>), which is counted as one view. No personal information is sent, and nothing is saved in your browser by this site.</p>
 <h2>Affiliate links</h2>
 <p>When you click a shop link, the shop and the affiliate network may use cookies to record that the visit came from this site. Please see their privacy policies for details.</p>
 `);
@@ -512,6 +513,8 @@ if (PREVIEW && fs.existsSync('notes/weekly/latest.json')) {
 <h2>公開してよいか確認したい記事</h2>
 ${r.drafts.length ? `<ol>${r.drafts.map((d) => `<li><a href="/blog/${esc(d.slug)}/">${esc(d.title)}</a>${d.isNew ? ' <b class="draft-tag">NEW</b>' : ''}${d.note ? ` — ${esc(d.note)}` : ''}</li>`).join('')}</ol>` : '<p>今週の下書きはありません。</p>'}
 ${r.alsoGoesLive?.length ? `<p class="small">公開OKのとき一緒に本番に出るもの：${esc(r.alsoGoesLive.join('、'))}</p>` : ''}
+<h2>先週のアクセス</h2>
+${r.stats?.length ? `<ul>${li(r.stats.map((l) => esc(l.trim())))}</ul>` : '<p>—</p>'}
 <h2>感想が足りない商品</h2>
 ${r.missing.length ? `<ul>${li(r.missing.map(esc))}</ul>` : '<p>なし</p>'}
 <h2>自動チェック</h2>
@@ -521,6 +524,13 @@ ${r.pins.length ? `<ul>${li(r.pins.map((p) => `${esc(p.post)}：${p.count}枚（
 </article>`,
   }));
 }
+
+// Click counter pages for Cloudflare Web Analytics (it has no custom events).
+// When a Tokyo Found button is clicked, /js/track.mjs loads /count/tokyo-found/<placement>/ in a hidden iframe,
+// so each click shows up as one page view of that path. The shop link itself stays the direct partner link.
+const COUNT_PLACEMENTS = ['home', 'footer', ...posts.map((p) => `post-${p.slug}`)];
+for (const pl of COUNT_PLACEMENTS)
+  write(`count/tokyo-found/${pl}/index.html`, `<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="robots" content="noindex, nofollow"><title>count</title></head><body></body></html>`);
 
 write('404.html', layout({ title: 'Page not found', description: 'Page not found.', pathname: '/404', noindex: true, body: `<section class="narrow center"><h1>Lost among the stars ✦</h1><p>This page doesn’t exist.</p><a class="btn" href="/">Back home</a></section>` }));
 
@@ -547,7 +557,7 @@ write('sitemap.xml', `<?xml version="1.0" encoding="UTF-8"?>
 ${sitemap.map((p) => `  <url><loc>${URL_BASE}${p}</loc><lastmod>${today}</lastmod></url>`).join('\n')}
 </urlset>
 `);
-write('robots.txt', PREVIEW ? 'User-agent: *\nDisallow: /\n' : `User-agent: *\nAllow: /\nDisallow: /result/\n\nSitemap: ${URL_BASE}/sitemap.xml\n`);
+write('robots.txt', PREVIEW ? 'User-agent: *\nDisallow: /\n' : `User-agent: *\nAllow: /\nDisallow: /result/\nDisallow: /count/\n\nSitemap: ${URL_BASE}/sitemap.xml\n`);
 
 // ---------------------------------------------------------------- report
 console.log(`Built ${sitemap.length} indexed pages, ${posts.length} posts, ${Object.keys(months).length} months of daily data → ${OUT}/${PREVIEW ? ' (preview: drafts included)' : ''}`);

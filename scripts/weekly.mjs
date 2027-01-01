@@ -2,6 +2,7 @@
 //   node scripts/weekly.mjs ingest   → her replies on last week's issue (.weekly/comments.json) → impressions
 //   node scripts/weekly.mjs draft    → up to 3 READY queue items → draft posts + Pinterest pins (needs ANTHROPIC_API_KEY)
 //   node scripts/weekly.mjs report   → notes/weekly/<date>.md, notes/weekly/latest.json (/report/ on preview), .weekly/issue.md
+//   node scripts/weekly.mjs analytics → last 7 days from Cloudflare Web Analytics (CF_API_TOKEN + CF_ACCOUNT_ID) → .weekly/analytics.json
 //   node scripts/weekly.mjs status   → print the queue
 // Nothing here publishes. Drafts are draft: true; the public site only changes when she replies "公開OK" (publish.yml).
 import fs from 'node:fs';
@@ -161,6 +162,41 @@ List every sentence where the writer claims a personal experience, feeling, habi
   saveRun();
 }
 
+// ---------------------------------------------------------------- analytics (Cloudflare Web Analytics, GraphQL)
+// Page views per path for the public host, last 7 days. Tokyo Found clicks = views of /count/tokyo-found/<placement>/.
+async function analytics() {
+  const token = process.env.CF_API_TOKEN, account = process.env.CF_ACCOUNT_ID;
+  const out = { ok: false, note: '', total: 0, pages: [], tokyoFound: { total: 0, byPlacement: [] } };
+  if (!token || !account) { out.note = 'アクセス解析の設定待ち（Cloudflareのトークン未登録）'; fs.writeFileSync('.weekly/analytics.json', JSON.stringify(out, null, 2)); return; }
+  const end = new Date(), start = new Date(end.getTime() - 7 * 864e5);
+  const query = `query ($account: string!, $start: Time!, $end: Time!) {
+  viewer { accounts(filter: { accountTag: $account }) {
+    rumPageloadEventsAdaptiveGroups(limit: 5000, filter: { datetime_geq: $start, datetime_lt: $end }) {
+      count
+      dimensions { requestHost requestPath }
+    } } } }`;
+  try {
+    const res = await fetch('https://api.cloudflare.com/client/v4/graphql', {
+      method: 'POST',
+      headers: { authorization: `Bearer ${token}`, 'content-type': 'application/json' },
+      body: JSON.stringify({ query, variables: { account, start: start.toISOString(), end: end.toISOString() } }),
+      signal: AbortSignal.timeout(30000),
+    });
+    const j = await res.json();
+    if (j.errors?.length) throw new Error(j.errors.map((e) => e.message).join('; '));
+    const rows = (j.data?.viewer?.accounts?.[0]?.rumPageloadEventsAdaptiveGroups || []).filter((r) => r.dimensions.requestHost === new URL(SITE).host);
+    const sum = new Map();
+    for (const r of rows) sum.set(r.dimensions.requestPath, (sum.get(r.dimensions.requestPath) || 0) + r.count);
+    const pages = [...sum].filter(([p]) => !p.startsWith('/count/')).sort((a, b) => b[1] - a[1]);
+    const tf = [...sum].filter(([p]) => p.startsWith('/count/tokyo-found/')).map(([p, n]) => [p.replace('/count/tokyo-found/', '').replace(/\/$/, ''), n]).sort((a, b) => b[1] - a[1]);
+    Object.assign(out, { ok: true, total: pages.reduce((a, [, n]) => a + n, 0), pages: pages.slice(0, 10), tokyoFound: { total: tf.reduce((a, [, n]) => a + n, 0), byPlacement: tf } });
+  } catch (e) {
+    out.note = `アクセス数を取得できませんでした（${e.message.slice(0, 120)}）`;
+  }
+  fs.writeFileSync('.weekly/analytics.json', JSON.stringify(out, null, 2));
+  console.log(JSON.stringify(out, null, 2));
+}
+
 // ---------------------------------------------------------------- report
 function report() {
   const qa = readJson('.weekly/qa.json', { checks: [] });
@@ -182,7 +218,12 @@ function report() {
   } catch { /* offline */ }
   const pins = drafts.filter((d) => fs.existsSync(`notes/pins/${d.slug}/pins.json`)).map((d) => ({ post: d.title, slug: d.slug, count: JSON.parse(fs.readFileSync(`notes/pins/${d.slug}/pins.json`, 'utf8')).pins.length }));
   const checks = qa.checks.map((c) => ({ label: c.label, ok: c.ok, detail: c.ok ? '' : c.detail }));
-  const data = { date: today, drafts, missing, checks, pins, alsoGoesLive, draftNote: run.draftNote || '', ingest: run.ingest || null };
+  const an = readJson('.weekly/analytics.json', { ok: false, note: 'アクセス解析の設定待ち' });
+  const place = (p) => (p === 'home' ? 'トップ' : p === 'footer' ? 'フッター' : p.startsWith('post-') ? `記事末尾（${p.slice(5)}）` : p);
+  const stats = an.ok
+    ? [`見られた回数（7日間）：${an.total}回`, ...an.pages.map(([p, n]) => `  ${p} … ${n}回`), `Tokyo Foundリンクが押された回数：${an.tokyoFound.total}回`, ...an.tokyoFound.byPlacement.map(([p, n]) => `  ${place(p)} … ${n}回`)]
+    : [an.note];
+  const data = { date: today, stats, drafts, missing, checks, pins, alsoGoesLive, draftNote: run.draftNote || '', ingest: run.ingest || null };
   fs.mkdirSync('notes/weekly', { recursive: true });
   fs.writeFileSync('notes/weekly/latest.json', JSON.stringify(data, null, 2) + '\n');
 
@@ -200,6 +241,9 @@ ${missing.length ? missing.map((m) => `- ${m}`).join('\n') : 'なし'}
 
 ➡ 「商品名：感想」の形で返信してください。新しく使ったコスメも同じ形でどうぞ。
 ${run.ingest?.received ? `\n先週いただいた感想 ${run.ingest.received}件を受け取りました（${[...run.ingest.products, ...run.ingest.needs, ...run.ingest.inbox].join('、')}）。\n` : ''}
+### 3. 先週のアクセス
+${stats.map((l) => (l.startsWith('  ') ? `  - ${l.trim()}` : `- ${l}`)).join('\n')}
+
 <details><summary>自動チェック</summary>
 
 ${checks.map((c) => `- ${c.ok ? '✓' : '⚠'} ${c.label}${c.detail ? `：${c.detail}` : ''}`).join('\n')}
@@ -217,5 +261,6 @@ const cmd = process.argv[2];
 if (cmd === 'ingest') await ingest();
 else if (cmd === 'draft') await draft();
 else if (cmd === 'report') report();
+else if (cmd === 'analytics') await analytics();
 else if (cmd === 'status') for (const q of queueStatus()) console.log(`${q.status.padEnd(9)} ${q.id}${q.needImpression.length ? `  感想待ち: ${q.needImpression.map((n) => n.ja).join(', ')}` : ''}${q.noImpression.length ? `  感想なし: ${q.noImpression.map((p) => p.id).join(', ')}` : ''}${q.needResearch.length ? `  調査: ${q.needResearch.map((n) => n.en).join(', ')}` : ''}`);
 else if (cmd) { console.error('unknown command'); process.exitCode = 1; }

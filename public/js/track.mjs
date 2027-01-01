@@ -13,6 +13,25 @@ export function track(event, props = {}) {
   }
 }
 
+// Cloudflare Web Analytics has no custom events, so a Tokyo Found click is counted as one view of
+// /count/tokyo-found/<placement>/ (loaded in a hidden iframe; the link itself opens normally in a new tab).
+function countView(path) {
+  try {
+    const f = document.createElement('iframe');
+    f.src = path;
+    f.title = 'count';
+    f.setAttribute('aria-hidden', 'true');
+    f.tabIndex = -1;
+    f.style.cssText = 'position:absolute;width:1px;height:1px;border:0;left:-9999px;top:0';
+    document.body.appendChild(f);
+    setTimeout(() => f.remove(), 15000);
+  } catch (_) { /* never break the page */ }
+}
+document.addEventListener('click', (e) => {
+  const a = e.target.closest('a[data-aff-partner="tokyofound"]');
+  if (a) countView(`/count/tokyo-found/${(a.dataset.affPlacement || 'other').replace(/[^\w-]/g, '')}/`);
+});
+
 // Every affiliate link has data-aff="product id" — count clicks automatically.
 document.addEventListener('click', (e) => {
   const a = e.target.closest('a[data-aff]');

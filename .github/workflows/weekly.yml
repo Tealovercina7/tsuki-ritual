@@ -64,6 +64,12 @@ jobs:
         run: node src/build.mjs --preview
       - name: Checks
         run: node scripts/qa.mjs
+      - name: Page views + Tokyo Found clicks (Cloudflare Web Analytics, last 7 days)
+        run: node scripts/weekly.mjs analytics
+        continue-on-error: true
+        env:
+          CF_API_TOKEN: ${{ secrets.CF_API_TOKEN }}
+          CF_ACCOUNT_ID: ${{ secrets.CF_ACCOUNT_ID }}
       - name: Report
         run: node scripts/weekly.mjs report
 
