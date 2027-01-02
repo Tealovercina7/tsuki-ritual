@@ -70,6 +70,8 @@ const posts = fs
 // Products marked draft: true stay hidden on the public site until a published post uses them.
 const usedByPublished = new Set(posts.filter((p) => !p.draft).flatMap((p) => [...p.content.matchAll(/\{\{product:([\w-]+)\}\}/g)].map((m) => m[1])));
 const PRODUCTS = ALL_PRODUCTS.filter((p) => PREVIEW || !p.draft || usedByPublished.has(p.id));
+// Shops with at least one live product link (texts on the privacy and disclosure pages follow this).
+const LINKED_SHOPS = [...new Set(PRODUCTS.flatMap((p) => p.links.map((l) => PARTNERS[l.partner]?.name)))].filter(Boolean);
 const CTX = { categories: CATEGORIES, partners: PARTNERS, products: PRODUCTS, concerns: CONCERNS };
 
 // Markdown with shortcodes:
@@ -484,7 +486,7 @@ page('/privacy/', 'Privacy Policy', `How ${site.title} handles your data.`, `
 <p>The zodiac quiz runs entirely in your browser. Your birth date and birth time are <strong>never sent to a server, never saved</strong> (not even in your browser storage), and never included in result links. Only your sun sign, concern and budget appear in the result page address.</p>
 <h2>Analytics</h2>
 <p>I use <strong>Cloudflare Web Analytics</strong> to count page views, so I can see which pages are useful. According to Cloudflare, it does not collect or use visitors’ personal data, and it does not record the part of a web address after “?”. I only look at totals (for example, how many times a page was viewed).</p>
-<p>To count how often the “Shop at Tokyo Found” link is clicked, the click quietly opens a blank page on this site (under <code>/count/</code>), which is counted as one view. No personal information is sent, and nothing is saved in your browser by this site.</p>
+<p>To count how often the “Shop at Tokyo Found” link${LINKED_SHOPS.length ? ' or a product shop button' : ''} is clicked, the click quietly opens a blank page on this site (under <code>/count/</code>), which is counted as one view. No personal information is sent, and nothing is saved in your browser by this site.</p>
 <h2>Affiliate links</h2>
 <p>When you click a shop link, the shop and the affiliate network may use cookies to record that the visit came from this site. Please see their privacy policies for details.</p>
 `);
@@ -500,7 +502,9 @@ page('/disclosure/', 'Affiliate Disclosure', `Affiliate disclosure for ${site.ti
 </ul>
 <h2>Tokyo Found</h2>
 <p>I am a Tokyo Found partner. Links that say “Shop at Tokyo Found” are affiliate links: if you order through one, I may earn a commission, at no extra cost to you. These links go to the Tokyo Found home page, not to a specific product, so please check there which items are available.</p>
-<p>${NOT_ADVICE}</p>`);
+${LINKED_SHOPS.length ? `<h2>${LINKED_SHOPS.map(esc).join(' and ')}</h2>
+<p>“Check price at …” buttons are affiliate links. If you order through one, I may earn a commission, at no extra cost to you. Please check the product name, shade and size on the shop’s page before buying.</p>
+` : ''}<p>${NOT_ADVICE}</p>`);
 
 // Weekly report (preview build only): notes/weekly/latest.json, written by scripts/weekly.mjs
 if (PREVIEW && fs.existsSync('notes/weekly/latest.json')) {
@@ -528,9 +532,11 @@ ${r.pins.length ? `<ul>${li(r.pins.map((p) => `${esc(p.post)}：${p.count}枚（
 // Click counter pages for Cloudflare Web Analytics (it has no custom events).
 // When a Tokyo Found button is clicked, /js/track.mjs loads /count/tokyo-found/<placement>/ in a hidden iframe,
 // so each click shows up as one page view of that path. The shop link itself stays the direct partner link.
+const countPage = '<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="robots" content="noindex, nofollow"><title>count</title></head><body></body></html>';
+for (const p of PRODUCTS) for (const l of p.links) write(`count/shop/${l.partner}/${p.id}/index.html`, countPage);
 const COUNT_PLACEMENTS = ['home', 'footer', ...posts.map((p) => `post-${p.slug}`)];
 for (const pl of COUNT_PLACEMENTS)
-  write(`count/tokyo-found/${pl}/index.html`, `<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="robots" content="noindex, nofollow"><title>count</title></head><body></body></html>`);
+  write(`count/tokyo-found/${pl}/index.html`, countPage);
 
 write('404.html', layout({ title: 'Page not found', description: 'Page not found.', pathname: '/404', noindex: true, body: `<section class="narrow center"><h1>Lost among the stars ✦</h1><p>This page doesn’t exist.</p><a class="btn" href="/">Back home</a></section>` }));
 

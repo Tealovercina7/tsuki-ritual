@@ -35,12 +35,12 @@ export function productCard(p, ctx) {
   const name = todo(p.name) ? `${p.brand} — product name coming soon` : `${p.brand} ${p.name}`;
   const price = p.priceBand ? BUDGET_LABEL[p.priceBand] : 'Price: check the shop';
   const concerns = (p.concerns || []).map((c) => (ctx.concerns?.[c]?.label || c)).join(', ');
-  const partner = ctx.partners[p.partner]?.name || 'the shop';
   const badge = p.tried
     ? `<span class="badge tried">✓ Tried it${p.sample ? ' (free sample)' : ''}</span>`
     : '<span class="badge untried">Not tried yet</span>';
-  const btn = p.url
-    ? `<a class="btn btn-shop" href="${esc(p.url)}" target="_blank" rel="sponsored noopener" data-aff="${esc(p.id)}" data-aff-partner="${esc(p.partner)}" data-aff-placement="${esc(ctx.placement || '')}">Check price at ${esc(partner)} <span aria-hidden="true">→</span></a>`
+  const btn = p.links?.length
+    ? `<div class="shop-btns">${p.links.map((l) => `<a class="btn btn-shop" href="${esc(l.url)}" target="_blank" rel="sponsored nofollow noopener" data-aff="${esc(p.id)}" data-aff-partner="${esc(l.partner)}" data-aff-placement="${esc(ctx.placement || '')}">Check price at ${esc(ctx.partners[l.partner]?.name || 'the shop')} <span aria-hidden="true">→</span><span class="visually-hidden"> (affiliate link, opens in a new tab)</span></a>`).join('')}</div>
+    <p class="shop-aff">Affiliate link${p.links.length > 1 ? 's' : ''}</p>`
     : '<span class="btn btn-shop is-disabled" aria-disabled="true">Link coming soon</span>';
   const img = p.image
     ? `<img src="${esc(p.image)}" alt="${esc(name)}" loading="lazy">`

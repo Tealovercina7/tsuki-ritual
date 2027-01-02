@@ -1,4 +1,5 @@
 import IMPRESSIONS from './impressions.json' with { type: 'json' };
+import LINKS from './links.json' with { type: 'json' };
 // ★ All affiliate links live in this ONE file. Edit here → every page updates on the next build.
 //
 // Rules (please keep):
@@ -6,6 +7,7 @@ import IMPRESSIONS from './impressions.json' with { type: 'json' };
 //   - tried: true  → only for products you have really used ("Tried it" badge).
 //     tried: false → shown as "Not tried yet" so readers know.
 //   - sample: true → only tried as a free sample / tester ("Tried it (free sample)" badge).
+//   - Awin shops (YesStyle, Stylevana): links live in data/links.json — add them with scripts/add-link.mjs, one button per shop.
 //   - url: ''      → the button shows "Link coming soon" (nothing breaks).
 //   - image: your own photo (public/img/), or the image the affiliate program's own link tool supplies,
 //            used exactly as the program provides it and only if its terms allow images (Kokoro Japan: text links only).
@@ -20,6 +22,8 @@ import IMPRESSIONS from './impressions.json' with { type: 'json' };
 export const PARTNERS = {
   kokoro: { name: 'Kokoro Japan', status: 'not applied' }, // 20%, 60-day tracking, no minimum, paid 5th monthly (bank or PayPal). Text links only.
   smikie: { name: 'SmikieJapan', status: 'not applied' },
+  yesstyle: { name: 'YesStyle', status: 'applied via Awin, waiting (2027-01-02)' },
+  stylevana: { name: 'Stylevana', status: 'applied via Awin, waiting (2027-01-02)' },
 };
 
 export const PRODUCTS = [
@@ -224,6 +228,12 @@ export const PRODUCTS = [
 
 // Impressions she sent later (weekly job → data/impressions.json) fill empty notes.
 for (const p of PRODUCTS) if (!p.note && IMPRESSIONS[p.id]?.en) p.note = IMPRESSIONS[p.id].en;
+
+// Every shop link of a product, in PARTNERS order: [{ partner, url }]
+for (const p of PRODUCTS) {
+  p.links = Object.keys(PARTNERS).filter((k) => LINKS[p.id]?.[k]).map((k) => ({ partner: k, url: LINKS[p.id][k] }));
+  if (p.url) p.links.unshift({ partner: p.partner, url: p.url });
+}
 
 // One "astrology service" slot on the result page (e.g. a birth-chart reading affiliate).
 export const ASTROLOGY_SERVICE = {

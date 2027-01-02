@@ -14,7 +14,7 @@ export function track(event, props = {}) {
 }
 
 // Cloudflare Web Analytics has no custom events, so a Tokyo Found click is counted as one view of
-// /count/tokyo-found/<placement>/ (loaded in a hidden iframe; the link itself opens normally in a new tab).
+// /count/tokyo-found/<placement>/, and a product button as /count/shop/<shop>/<product id>/ (loaded in a hidden iframe; the link itself opens normally in a new tab).
 function countView(path) {
   try {
     const f = document.createElement('iframe');
@@ -30,6 +30,8 @@ function countView(path) {
 document.addEventListener('click', (e) => {
   const a = e.target.closest('a[data-aff-partner="tokyofound"]');
   if (a) countView(`/count/tokyo-found/${(a.dataset.affPlacement || 'other').replace(/[^\w-]/g, '')}/`);
+  const b = e.target.closest('a.btn-shop[data-aff]');
+  if (b) countView(`/count/shop/${b.dataset.affPartner}/${b.dataset.aff}/`);
 });
 
 // Every affiliate link has data-aff="product id" — count clicks automatically.

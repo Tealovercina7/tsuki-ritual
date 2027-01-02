@@ -8,6 +8,7 @@ import path from 'node:path';
 import { spawn, execFileSync } from 'node:child_process';
 import matter from 'gray-matter';
 import { PRODUCTS } from '../data/products.mjs';
+import { isAwin, inspectAwin } from './awin.mjs';
 import { browserPath, HEADLESS } from './browser.mjs';
 
 const DIST = 'dist';
@@ -34,7 +35,9 @@ for (const pg of pages) {
   }
   for (const [, href] of pg.html.matchAll(/href="(https:\/\/www\.tokyofound\.com[^"]*)"/g)) if (href !== TOKYO_FOUND_URL) broken.push(`${pg.url}: Tokyo Found link is not the partner link (${href})`);
 }
-const external = [['Tokyo Found', TOKYO_FOUND_URL], ...PRODUCTS.filter((p) => p.url).map((p) => [p.id, p.url])];
+const external = [['Tokyo Found', TOKYO_FOUND_URL], ...PRODUCTS.flatMap((p) => p.links.filter((l) => !isAwin(l.url)).map((l) => [p.id, l.url]))];
+// Awin links are only inspected, never fetched (a fetch would be recorded as a click).
+for (const p of PRODUCTS) for (const l of p.links) if (isAwin(l.url)) { const r = inspectAwin(l.partner, l.url); if (!r.ok) broken.push(`${p.id} / ${l.partner}: ${r.error}`); }
 const manual = [];
 if (!OFFLINE) {
   for (const [id, url] of external) {
@@ -92,7 +95,7 @@ const BANNED = [
 ];
 const claims = [];
 for (const { where, text } of texts) for (const [re, why] of BANNED) { const m = text.match(re); if (m) claims.push(`${where}: "${m[0]}" (${why})`); }
-for (const pg of pages) if (/ameblo|アメブロ|ameba\.jp/i.test(pg.html)) claims.push(`${pg.url}: アメブロへの言及`);
+for (const pg of pages) if (pg.url !== '/report/' && /ameblo|アメブロ|ameba\.jp/i.test(pg.html)) claims.push(`${pg.url}: アメブロへの言及`);
 add('claims', '割引・最安・在庫・アメブロ', claims);
 
 // ---------------------------------------------------------------- 5. mobile overflow (375px)

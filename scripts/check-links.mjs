@@ -2,12 +2,19 @@
 //   npm run check-links
 // Some shops block automated checks (403/429) — open those by hand to be sure.
 import { PRODUCTS, ASTROLOGY_SERVICE } from '../data/products.mjs';
+import { isAwin, inspectAwin } from './awin.mjs';
 
-const links = [...PRODUCTS.map((p) => [p.id, p.url]), ['astrology-service', ASTROLOGY_SERVICE.url]];
+const links = [...PRODUCTS.flatMap((p) => (p.links.length ? p.links.map((l) => [p.id, l.url, l.partner]) : [[p.id, '']])), ['astrology-service', ASTROLOGY_SERVICE.url]];
 let bad = 0;
-for (const [id, url] of links) {
+for (const [id, url, partner] of links) {
   if (!url) {
     console.log(`·  ${id}: no link yet`);
+    continue;
+  }
+  if (isAwin(url)) { // not fetched: that would count as a click
+    const r = inspectAwin(partner, url);
+    if (!r.ok) bad++;
+    console.log(`${r.ok ? '✓' : '✗'}  ${id} / ${partner}: ${r.ok ? (r.dest || 'short link') : r.error}`);
     continue;
   }
   try {

@@ -171,6 +171,8 @@ mark.todo { background: #ffe9a8; color: #6b5300; padding: 0 .3em; border-radius:
 .pc-meta dd { margin: 0; font-weight: 600; }
 .pc-note { font-size: .9rem; font-style: italic; color: var(--ink-soft); }
 .btn-shop { padding: .55em 1.1em; font-size: .9rem; }
+.shop-btns { display: flex; flex-wrap: wrap; gap: .5rem; }
+.shop-aff { margin: .35rem 0 0; font-size: .78rem; color: var(--ink-soft); }
 
 /* ---------- daily ---------- */
 .daily-strip { display: flex; gap: .45rem; overflow-x: auto; padding: .4rem .1rem .8rem; scroll-snap-type: x mandatory; }

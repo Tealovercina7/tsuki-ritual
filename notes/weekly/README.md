@@ -25,3 +25,13 @@
 
 ## 必要な設定
 - `ANTHROPIC_API_KEY` は設定しない（本人の判断 2027-01-01）。週次の自動処理はチェックと週次メールだけ。下書き・感想の取り込み（英訳）は Claude Code を開いたときに行う（返信は data/inbox.json に原文のまま保存される）。
+
+## Awinのリンクを受け取ったら（YesStyle / Stylevana）
+1. `node scripts/add-link.mjs <商品ID> <yesstyle|stylevana> "<リンク>"` → `data/links.json` に保存（行き先が違うショップ・トップページなら止まる）
+2. 表示された商品ページを開き、商品名・色・容量が `data/products.mjs` と同じか確認（違えば載せない）
+3. build → qa → preview へpush → 本人の公開OK後に main へ
+- Awinリンクは自動アクセスしない（クリックとして記録されるため）。短縮でない長いリンクをもらう。
+- 承認されたら規約（Pinterest・画像・禁止事項）をAwinの各プログラムページで確認し、`PARTNERS` の status を更新。
+
+## ピン投稿キット
+`node scripts/pin-kit.mjs <開始日> "<出力フォルダ>" <slug=ボード名> …` → 番号つき画像＋コピーボタン付きの投稿ページ
